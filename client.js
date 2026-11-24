@@ -13,237 +13,237 @@ window.__ModuleLoader__.load({
       const style = document.createElement('style');
       style.id = STYLE_ID;
       style.textContent = `
-.pn-root{--pn-accent:#d9482b;--pn-accent-soft:color-mix(in srgb,var(--pn-accent) 10%,transparent);height:100%;min-height:420px;display:flex;flex-direction:column;overflow:hidden;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-base,inherit);container-type:inline-size}
-.pn-root *{box-sizing:border-box}
-.pn-root button,.pn-root input,.pn-root select,.pn-root textarea{font-family:inherit}
-.pn-header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--dsw-alias-border-l2);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent) 6%,transparent),transparent)}
-.pn-logo{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff9a6b,#d9482b);box-shadow:0 4px 14px color-mix(in srgb,var(--pn-accent) 30%,transparent)}
-.pn-heading{min-width:0;flex:1}
-.pn-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:680;letter-spacing:-.01em;line-height:1.3}
-.pn-head-stat{color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
-.pn-head-tabs{display:flex;align-items:center;gap:1px;margin-top:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.pn-head-tabs::-webkit-scrollbar{display:none}
-.pn-head-tabs .pn-view-tab{height:24px;padding:0 8px;font-size:11px}
-.pn-head-tabs .pn-view-count{height:14px;min-width:15px;font-size:9px}
-.pn-view-tab{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11.5px;cursor:pointer;white-space:nowrap}
-.pn-view-tab:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
-.pn-view-tab-on{background:var(--pn-accent-soft);color:var(--pn-accent);font-weight:650}
-.pn-view-count{min-width:16px;height:15px;padding:0 4px;border-radius:99px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 16%,transparent);color:var(--dsw-alias-label-secondary);font-size:9px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
-.pn-view-tab-on .pn-view-count{background:color-mix(in srgb,var(--pn-accent) 18%,transparent);color:var(--pn-accent)}
-.pn-readall{flex:none;height:24px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:10.5px;cursor:pointer;white-space:nowrap}
-.pn-readall:hover:not(:disabled){border-color:var(--dsw-alias-border-l4);color:var(--dsw-alias-label-primary)}
-.pn-readall:disabled{opacity:.45;cursor:default}
-.pn-side-global .pn-side-top,.pn-side-global .pn-feed-resizer{display:none}
-.pn-global-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px 0;color:var(--dsw-alias-label-secondary);font-size:11px}
-.pn-global-title{display:flex;align-items:center;gap:6px;min-width:0}
-.pn-global-head b{color:var(--dsw-alias-label-primary);font-size:12px;font-weight:650;white-space:nowrap}
-.pn-ep-feed{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pn-accent)}
-.pn-ep-snippet{margin-top:3px;color:var(--dsw-alias-label-tertiary);font-size:10.5px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
-.pn-search-scope{flex:none;padding:6px 10px 7px;border-bottom:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-tertiary);font-size:10.5px;line-height:1.6;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pn-search-scope b{color:var(--pn-accent);font-weight:600}
-.pn-head-actions{display:flex;align-items:center;gap:6px;flex:none}
-.pn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:12px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
-.pn-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l4)}
-.pn-btn:disabled{opacity:.5;cursor:default}
-.pn-btn-primary{background:linear-gradient(135deg,#e9663f,#cf4026);border-color:transparent;color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--pn-accent) 26%,transparent)}
-.pn-btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#ee7550,#d84a2d);border-color:transparent}
-.pn-btn-ghost{background:transparent;border-color:transparent;color:var(--dsw-alias-label-secondary);padding:0 8px}
-.pn-btn-ghost:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
-.pn-btn-icon{width:30px;padding:0}
-.pn-btn-sm{height:26px;font-size:11px;padding:0 9px;border-radius:7px}
-.pn-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(286px,338px) 7px minmax(0,1fr)}
-.pn-side{min-width:0;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--dsw-alias-border-l2);background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 38%,var(--dsw-alias-bg-layer-1))}
-.pn-side-top{flex:none;padding:10px 10px 6px;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--dsw-alias-border-l2)}
-.pn-side-resizer{position:relative;cursor:ew-resize;touch-action:none;background:transparent}
-.pn-side-resizer::before{content:'';position:absolute;left:2px;top:50%;width:3px;height:42px;margin-top:-21px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 30%,transparent);transition:background .15s,height .15s}
-.pn-side-resizer:hover::before,.pn-side-resizer:active::before{height:64px;background:color-mix(in srgb,var(--pn-accent) 60%,var(--dsw-alias-border-l2))}
-.pn-side-collapsed .pn-side,.pn-side-collapsed .pn-side-resizer{display:none}
-.pn-side-reveal{position:absolute;left:0;top:96px;z-index:6;display:flex;align-items:center;justify-content:center;width:22px;height:54px;padding:0;border:1px solid var(--dsw-alias-border-l2);border-left:0;border-radius:0 8px 8px 0;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);cursor:pointer}
-.pn-side-reveal:hover{background:color-mix(in srgb,var(--pn-accent) 10%,var(--dsw-alias-bg-layer-2));color:var(--pn-accent)}
-.pn-compact .pn-side-resizer,.pn-compact .pn-side-reveal{display:none}
-.pn-chips{display:flex;flex-wrap:nowrap;gap:5px;padding-bottom:2px;flex:none;overflow-x:auto;scrollbar-width:none}
-.pn-chips::-webkit-scrollbar{display:none}
-.pn-feed-resizer{flex:none;height:7px;margin:-1px 0 0;cursor:ns-resize;position:relative;touch-action:none}
-.pn-feed-resizer::before{content:'';position:absolute;left:50%;top:2px;width:40px;height:3px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 42%,transparent);transition:background .15s,width .15s}
-.pn-feed-resizer:hover::before,.pn-feed-resizer:active::before{width:56px;background:color-mix(in srgb,var(--pn-accent) 55%,var(--dsw-alias-border-l2))}
-.pn-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
-.pn-chip:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l4)}
-.pn-chip-on{background:var(--dsw-alias-button-primary-fill);border-color:transparent;color:var(--dsw-alias-label-primary-foreground)}
-.pn-chip-on:hover{color:var(--dsw-alias-label-primary-foreground)}
-.pn-feeds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));grid-auto-rows:48px;align-content:start;gap:7px;overflow-y:auto;padding:9px 0 2px;scrollbar-width:thin}
-.pn-feeds > .pn-empty{grid-column:1/-1;align-self:start}
-.pn-feed{position:relative;width:auto;min-width:0;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);cursor:pointer;text-align:left;color:inherit;overflow:hidden}
-.pn-feed:hover{border-color:var(--dsw-alias-border-l4)}
-.pn-feed-on{border-color:color-mix(in srgb,var(--pn-accent) 62%,var(--dsw-alias-border-l2));background:var(--pn-accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pn-accent) 20%,transparent)}
-.pn-feed-avatar{position:relative;width:30px;height:30px;border-radius:8px;flex:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#ffd0bf,#f19b7e);color:#8b2f17;font-size:13px;font-weight:700}
-.pn-feed-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pn-feed-copy{min-width:0;flex:1}
-.pn-feed-name{font-size:12px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pn-feed-meta{font-size:10px;color:var(--dsw-alias-label-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pn-new-dot{flex:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--pn-accent);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center}
-.pn-list-tools{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}
-.pn-search{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
-.pn-search input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--dsw-alias-label-primary);font-size:11.5px}
-.pn-search input::placeholder{color:var(--dsw-alias-label-tertiary)}
-.pn-filter{height:28px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11px;padding:0 4px;outline:none;cursor:pointer;max-width:92px}
-.pn-episodes{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.pn-ep{position:relative;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid color-mix(in srgb,var(--dsw-alias-border-l2) 62%,transparent);background:transparent;color:inherit;padding:10px 12px 10px 22px;cursor:pointer}
-.pn-ep:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.pn-ep-on{background:var(--pn-accent-soft);box-shadow:inset 3px 0 var(--pn-accent)}
-.pn-ep-unread .pn-ep-title{font-weight:650}
-.pn-ep-read{opacity:.62}
-.pn-ep-read .pn-ep-title{font-weight:400}
-.pn-ep-readtag{font-size:9.5px;line-height:1;padding:2px 5px;border-radius:4px;background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-tertiary);border:1px solid var(--dsw-alias-border-l2)}
-.pn-unread-dot{position:absolute;left:8px;top:19px;width:6px;height:6px;border-radius:50%;background:#c2a05a;opacity:.82;box-shadow:0 0 0 2px color-mix(in srgb,#c2a05a 9%,transparent)}
-.pn-star-badge{position:absolute;right:7px;top:7px;color:#d99a1b;display:inline-flex;filter:drop-shadow(0 1px 2px #0000001f)}
-.pn-ep-starred .pn-ep-title{padding-right:19px}
-.pn-menu{position:fixed;z-index:1500;min-width:156px;padding:4px;border-radius:9px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);box-shadow:0 12px 34px #00000033;display:flex;flex-direction:column;gap:1px}
-.pn-menu button{height:30px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:7px}
-.pn-menu button:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.pn-menu button.pn-menu-danger{color:var(--color-red-500,#c43d3d)}
-.pn-probe{margin-top:2px;padding:9px 10px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
-.pn-probe b{display:block;color:var(--dsw-alias-label-primary);font-size:12.5px;margin-bottom:2px}
-.pn-cat-options{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.pn-cat-option{height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
-.pn-cat-option-on{border-color:color-mix(in srgb,var(--pn-accent) 55%,transparent);color:var(--pn-accent);background:var(--pn-accent-soft)}
-.pn-ep-meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--dsw-alias-label-secondary);font-size:10px;flex-wrap:wrap}
-.pn-ep-badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
-.pn-badge{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 5px;border-radius:4px;font-size:9px;line-height:1;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1)}
-.pn-badge-doc{color:var(--color-blue-500,#247bbf);border-color:color-mix(in srgb,var(--color-blue-500,#247bbf) 35%,transparent);background:color-mix(in srgb,var(--color-blue-500,#247bbf) 8%,transparent)}
-.pn-badge-note{color:var(--color-green-600,#2c8a55);border-color:color-mix(in srgb,var(--color-green-600,#2c8a55) 35%,transparent);background:color-mix(in srgb,var(--color-green-600,#2c8a55) 8%,transparent)}
-.pn-badge-new{color:var(--pn-accent);border-color:color-mix(in srgb,var(--pn-accent) 40%,transparent);background:var(--pn-accent-soft)}
-.pn-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 20px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6}
-.pn-empty b{color:var(--dsw-alias-label-primary);font-size:13px}
-.pn-detail{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1)}
-.pn-detail-head{flex:none;padding:16px 20px 0;border-bottom:1px solid var(--dsw-alias-border-l2);background:linear-gradient(180deg,color-mix(in srgb,var(--pn-accent) 4%,transparent),transparent)}
-.pn-detail-eyebrow{display:flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:10.5px;margin-bottom:5px}
-.pn-detail-title{font-size:19px;line-height:1.4;font-weight:660;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
-.pn-title-link{color:inherit;text-decoration:none;cursor:pointer}
-.pn-title-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pn-accent) 55%,transparent)}
+.dpn-root{--dpn-accent:#d9482b;--dpn-accent-soft:color-mix(in srgb,var(--dpn-accent) 10%,transparent);height:100%;min-height:420px;display:flex;flex-direction:column;overflow:hidden;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-base,inherit);container-type:inline-size}
+.dpn-root *{box-sizing:border-box}
+.dpn-root button,.dpn-root input,.dpn-root select,.dpn-root textarea{font-family:inherit}
+.dpn-header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--dsw-alias-border-l2);background:linear-gradient(180deg,color-mix(in srgb,var(--dpn-accent) 6%,transparent),transparent)}
+.dpn-logo{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff9a6b,#d9482b);box-shadow:0 4px 14px color-mix(in srgb,var(--dpn-accent) 30%,transparent)}
+.dpn-heading{min-width:0;flex:1}
+.dpn-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:680;letter-spacing:-.01em;line-height:1.3}
+.dpn-head-stat{color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:2px}
+.dpn-head-tabs{display:flex;align-items:center;gap:1px;margin-top:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dpn-head-tabs::-webkit-scrollbar{display:none}
+.dpn-head-tabs .dpn-view-tab{height:24px;padding:0 8px;font-size:11px}
+.dpn-head-tabs .dpn-view-count{height:14px;min-width:15px;font-size:9px}
+.dpn-view-tab{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11.5px;cursor:pointer;white-space:nowrap}
+.dpn-view-tab:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+.dpn-view-tab-on{background:var(--dpn-accent-soft);color:var(--dpn-accent);font-weight:650}
+.dpn-view-count{min-width:16px;height:15px;padding:0 4px;border-radius:99px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 16%,transparent);color:var(--dsw-alias-label-secondary);font-size:9px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.dpn-view-tab-on .dpn-view-count{background:color-mix(in srgb,var(--dpn-accent) 18%,transparent);color:var(--dpn-accent)}
+.dpn-readall{flex:none;height:24px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:10.5px;cursor:pointer;white-space:nowrap}
+.dpn-readall:hover:not(:disabled){border-color:var(--dsw-alias-border-l4);color:var(--dsw-alias-label-primary)}
+.dpn-readall:disabled{opacity:.45;cursor:default}
+.dpn-side-global .dpn-side-top,.dpn-side-global .dpn-feed-resizer{display:none}
+.dpn-global-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px 0;color:var(--dsw-alias-label-secondary);font-size:11px}
+.dpn-global-title{display:flex;align-items:center;gap:6px;min-width:0}
+.dpn-global-head b{color:var(--dsw-alias-label-primary);font-size:12px;font-weight:650;white-space:nowrap}
+.dpn-ep-feed{max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dpn-accent)}
+.dpn-ep-snippet{margin-top:3px;color:var(--dsw-alias-label-tertiary);font-size:10.5px;line-height:1.55;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.dpn-search-scope{flex:none;padding:6px 10px 7px;border-bottom:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-tertiary);font-size:10.5px;line-height:1.6;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dpn-search-scope b{color:var(--dpn-accent);font-weight:600}
+.dpn-head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.dpn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:12px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.dpn-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l4)}
+.dpn-btn:disabled{opacity:.5;cursor:default}
+.dpn-btn-primary{background:linear-gradient(135deg,#e9663f,#cf4026);border-color:transparent;color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--dpn-accent) 26%,transparent)}
+.dpn-btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#ee7550,#d84a2d);border-color:transparent}
+.dpn-btn-ghost{background:transparent;border-color:transparent;color:var(--dsw-alias-label-secondary);padding:0 8px}
+.dpn-btn-ghost:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+.dpn-btn-icon{width:30px;padding:0}
+.dpn-btn-sm{height:26px;font-size:11px;padding:0 9px;border-radius:7px}
+.dpn-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(286px,338px) 7px minmax(0,1fr)}
+.dpn-side{min-width:0;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--dsw-alias-border-l2);background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 38%,var(--dsw-alias-bg-layer-1))}
+.dpn-side-top{flex:none;padding:10px 10px 6px;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--dsw-alias-border-l2)}
+.dpn-side-resizer{position:relative;cursor:ew-resize;touch-action:none;background:transparent}
+.dpn-side-resizer::before{content:'';position:absolute;left:2px;top:50%;width:3px;height:42px;margin-top:-21px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 30%,transparent);transition:background .15s,height .15s}
+.dpn-side-resizer:hover::before,.dpn-side-resizer:active::before{height:64px;background:color-mix(in srgb,var(--dpn-accent) 60%,var(--dsw-alias-border-l2))}
+.dpn-side-collapsed .dpn-side,.dpn-side-collapsed .dpn-side-resizer{display:none}
+.dpn-side-reveal{position:absolute;left:0;top:96px;z-index:6;display:flex;align-items:center;justify-content:center;width:22px;height:54px;padding:0;border:1px solid var(--dsw-alias-border-l2);border-left:0;border-radius:0 8px 8px 0;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);cursor:pointer}
+.dpn-side-reveal:hover{background:color-mix(in srgb,var(--dpn-accent) 10%,var(--dsw-alias-bg-layer-2));color:var(--dpn-accent)}
+.dpn-compact .dpn-side-resizer,.dpn-compact .dpn-side-reveal{display:none}
+.dpn-chips{display:flex;flex-wrap:nowrap;gap:5px;padding-bottom:2px;flex:none;overflow-x:auto;scrollbar-width:none}
+.dpn-chips::-webkit-scrollbar{display:none}
+.dpn-feed-resizer{flex:none;height:7px;margin:-1px 0 0;cursor:ns-resize;position:relative;touch-action:none}
+.dpn-feed-resizer::before{content:'';position:absolute;left:50%;top:2px;width:40px;height:3px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-label-tertiary) 42%,transparent);transition:background .15s,width .15s}
+.dpn-feed-resizer:hover::before,.dpn-feed-resizer:active::before{width:56px;background:color-mix(in srgb,var(--dpn-accent) 55%,var(--dsw-alias-border-l2))}
+.dpn-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
+.dpn-chip:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l4)}
+.dpn-chip-on{background:var(--dsw-alias-button-primary-fill);border-color:transparent;color:var(--dsw-alias-label-primary-foreground)}
+.dpn-chip-on:hover{color:var(--dsw-alias-label-primary-foreground)}
+.dpn-feeds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));grid-auto-rows:48px;align-content:start;gap:7px;overflow-y:auto;padding:9px 0 2px;scrollbar-width:thin}
+.dpn-feeds > .dpn-empty{grid-column:1/-1;align-self:start}
+.dpn-feed{position:relative;width:auto;min-width:0;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);cursor:pointer;text-align:left;color:inherit;overflow:hidden}
+.dpn-feed:hover{border-color:var(--dsw-alias-border-l4)}
+.dpn-feed-on{border-color:color-mix(in srgb,var(--dpn-accent) 62%,var(--dsw-alias-border-l2));background:var(--dpn-accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpn-accent) 20%,transparent)}
+.dpn-feed-avatar{position:relative;width:30px;height:30px;border-radius:8px;flex:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#ffd0bf,#f19b7e);color:#8b2f17;font-size:13px;font-weight:700}
+.dpn-feed-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dpn-feed-copy{min-width:0;flex:1}
+.dpn-feed-name{font-size:12px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpn-feed-meta{font-size:10px;color:var(--dsw-alias-label-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpn-new-dot{flex:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--dpn-accent);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center}
+.dpn-list-tools{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}
+.dpn-search{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
+.dpn-search input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--dsw-alias-label-primary);font-size:11.5px}
+.dpn-search input::placeholder{color:var(--dsw-alias-label-tertiary)}
+.dpn-filter{height:28px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11px;padding:0 4px;outline:none;cursor:pointer;max-width:92px}
+.dpn-episodes{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.dpn-ep{position:relative;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid color-mix(in srgb,var(--dsw-alias-border-l2) 62%,transparent);background:transparent;color:inherit;padding:10px 12px 10px 22px;cursor:pointer}
+.dpn-ep:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.dpn-ep-on{background:var(--dpn-accent-soft);box-shadow:inset 3px 0 var(--dpn-accent)}
+.dpn-ep-unread .dpn-ep-title{font-weight:650}
+.dpn-ep-read{opacity:.62}
+.dpn-ep-read .dpn-ep-title{font-weight:400}
+.dpn-ep-readtag{font-size:9.5px;line-height:1;padding:2px 5px;border-radius:4px;background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-tertiary);border:1px solid var(--dsw-alias-border-l2)}
+.dpn-unread-dot{position:absolute;left:8px;top:19px;width:6px;height:6px;border-radius:50%;background:#c2a05a;opacity:.82;box-shadow:0 0 0 2px color-mix(in srgb,#c2a05a 9%,transparent)}
+.dpn-star-badge{position:absolute;right:7px;top:7px;color:#d99a1b;display:inline-flex;filter:drop-shadow(0 1px 2px #0000001f)}
+.dpn-ep-starred .dpn-ep-title{padding-right:19px}
+.dpn-menu{position:fixed;z-index:1500;min-width:156px;padding:4px;border-radius:9px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);box-shadow:0 12px 34px #00000033;display:flex;flex-direction:column;gap:1px}
+.dpn-menu button{height:30px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:7px}
+.dpn-menu button:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.dpn-menu button.dpn-menu-danger{color:var(--color-red-500,#c43d3d)}
+.dpn-probe{margin-top:2px;padding:9px 10px;border-radius:8px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
+.dpn-probe b{display:block;color:var(--dsw-alias-label-primary);font-size:12.5px;margin-bottom:2px}
+.dpn-cat-options{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.dpn-cat-option{height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
+.dpn-cat-option-on{border-color:color-mix(in srgb,var(--dpn-accent) 55%,transparent);color:var(--dpn-accent);background:var(--dpn-accent-soft)}
+.dpn-ep-meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--dsw-alias-label-secondary);font-size:10px;flex-wrap:wrap}
+.dpn-ep-badges{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.dpn-badge{display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 5px;border-radius:4px;font-size:9px;line-height:1;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1)}
+.dpn-badge-doc{color:var(--color-blue-500,#247bbf);border-color:color-mix(in srgb,var(--color-blue-500,#247bbf) 35%,transparent);background:color-mix(in srgb,var(--color-blue-500,#247bbf) 8%,transparent)}
+.dpn-badge-note{color:var(--color-green-600,#2c8a55);border-color:color-mix(in srgb,var(--color-green-600,#2c8a55) 35%,transparent);background:color-mix(in srgb,var(--color-green-600,#2c8a55) 8%,transparent)}
+.dpn-badge-new{color:var(--dpn-accent);border-color:color-mix(in srgb,var(--dpn-accent) 40%,transparent);background:var(--dpn-accent-soft)}
+.dpn-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 20px;text-align:center;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.6}
+.dpn-empty b{color:var(--dsw-alias-label-primary);font-size:13px}
+.dpn-detail{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-layer-1)}
+.dpn-detail-head{flex:none;padding:16px 20px 0;border-bottom:1px solid var(--dsw-alias-border-l2);background:linear-gradient(180deg,color-mix(in srgb,var(--dpn-accent) 4%,transparent),transparent)}
+.dpn-detail-eyebrow{display:flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:10.5px;margin-bottom:5px}
+.dpn-detail-title{font-size:19px;line-height:1.4;font-weight:660;letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}
+.dpn-title-link{color:inherit;text-decoration:none;cursor:pointer}
+.dpn-title-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--dpn-accent) 55%,transparent)}
 
-.pn-detail-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--dsw-alias-label-secondary);font-size:11px;margin-top:7px}
-.pn-detail-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 0 10px}
-.pn-lang-hint{font-size:10.5px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
-.pn-lang-hint b{color:var(--dsw-alias-label-secondary);font-weight:600}
-.pn-tabs{display:flex;align-items:center;gap:2px;padding:0;margin-top:2px}
-.pn-tab{position:relative;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:8px 10px 9px;cursor:pointer;border-radius:6px 6px 0 0}
-.pn-tab:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}
-.pn-tab-on{color:var(--dsw-alias-label-primary);font-weight:620}
-.pn-tab-on:after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:2px;border-radius:2px;background:var(--pn-accent)}
-.pn-tab-count{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);font-size:10px;margin-left:4px}
-.pn-detail-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 40px}
-.pn-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.pn-toolbar .pn-spacer{flex:1}
-.pn-transcript{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.95;color:var(--dsw-alias-label-primary);margin:0;max-width:860px}
-.pn-md{font-size:13.5px;line-height:1.8;max-width:820px;overflow-wrap:anywhere}
-.pn-md .pn-hl{background:color-mix(in srgb,#ffd97d 62%,transparent);color:inherit;padding:1px 2px;border-radius:3px;box-shadow:inset 0 -1px 0 color-mix(in srgb,#e0a92e 60%,transparent)}
-.pn-md ::selection{background:color-mix(in srgb,#ffd97d 55%,transparent)}
-.pn-hlbar{position:fixed;z-index:60;display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-2));border:1px solid var(--dsw-alias-border-l2);box-shadow:0 6px 20px rgba(0,0,0,.22)}
-.pn-hlbar button{display:flex;align-items:center;gap:4px;font-size:12px;padding:4px 9px;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);cursor:pointer;white-space:nowrap}
-.pn-hlbar button:hover{background:color-mix(in srgb,#ffd97d 45%,transparent)}
-.pn-editor{display:flex;flex-direction:column;gap:10px;max-width:900px}
-.pn-editor textarea{width:100%;min-height:52vh;padding:12px 14px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.85;resize:vertical;outline:none}
-.pn-editor textarea:focus{border-color:color-mix(in srgb,var(--pn-accent) 55%,transparent)}
-.pn-editor-hint{font-size:11.5px;color:var(--dsw-alias-label-tertiary);line-height:1.7}
-.pn-hl-list{display:flex;flex-direction:column;gap:8px;max-width:820px}
-.pn-hl-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,#ffd97d 16%,transparent);border:1px solid color-mix(in srgb,#e0a92e 28%,transparent);font-size:13.5px;line-height:1.75}
-.pn-hl-index{flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:color-mix(in srgb,#e0a92e 40%,transparent);color:#3a2c07;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;font-variant-numeric:tabular-nums}
-.pn-hl-text{flex:1;min-width:0;overflow-wrap:anywhere}
-.pn-hl-remove{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;margin-top:1px}
-.pn-hl-remove:hover{background:color-mix(in srgb,#d9482b 12%,transparent);color:#b23b24}
-.pn-hl-remove:disabled{opacity:.45;cursor:default}
-.pn-btn-on{background:color-mix(in srgb,var(--pn-accent) 16%,transparent);border-color:color-mix(in srgb,var(--pn-accent) 45%,transparent);color:var(--pn-accent)}
-.pn-md h1{font-size:21px;line-height:1.35;margin:4px 0 14px;letter-spacing:-.02em}
-.pn-md h2{font-size:16.5px;margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--dsw-alias-border-l2)}
-.pn-md h3{font-size:14px;margin:18px 0 5px}
-.pn-md h4{font-size:13px;margin:14px 0 4px}
-.pn-md p{margin:8px 0}
-.pn-md ul,.pn-md ol{margin:6px 0 10px;padding-left:22px}
-.pn-md li{margin:3px 0}
-.pn-md blockquote{margin:10px 0;padding:2px 12px;border-left:3px solid color-mix(in srgb,var(--pn-accent) 55%,transparent);color:var(--dsw-alias-label-secondary);background:color-mix(in srgb,var(--pn-accent) 4%,transparent);border-radius:0 6px 6px 0}
-.pn-md code{font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:.9em;padding:1px 4px;border-radius:4px;background:var(--dsw-alias-bg-layer-2)}
-.pn-md pre{overflow:auto;padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l2)}
-.pn-md pre code{padding:0;background:transparent}
-.pn-md a{color:var(--pn-accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pn-accent) 40%,transparent)}
-.pn-md a:hover{border-bottom-color:var(--pn-accent)}
-.pn-desc{font-size:13.5px;line-height:1.9;color:var(--dsw-alias-label-primary);white-space:pre-wrap;max-width:860px;margin:0;opacity:.92}
-.pn-cta{border:1px dashed color-mix(in srgb,var(--pn-accent) 38%,var(--dsw-alias-border-l2));background:linear-gradient(135deg,var(--pn-accent-soft),transparent 72%);border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:560px}
-.pn-cta-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pn-accent) 14%,transparent);color:var(--pn-accent)}
-.pn-cta b{font-size:14px}
-.pn-cta p{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.65}
-.pn-job{border:1px solid color-mix(in srgb,var(--color-blue-500,#247bbf) 32%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--color-blue-500,#247bbf) 6%,var(--dsw-alias-bg-layer-1));border-radius:10px;padding:10px 12px;margin-bottom:12px;max-width:820px}
-.pn-job-head{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
-.pn-job-head .pn-grow{flex:1}
-.pn-job pre{max-height:170px;overflow:auto;margin:8px 0 0;padding:8px;border-radius:6px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 70%,transparent);font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:10.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
-.pn-err{border:1px solid color-mix(in srgb,var(--color-red-500,#c43d3d) 35%,transparent);background:color-mix(in srgb,var(--color-red-500,#c43d3d) 7%,transparent);color:var(--dsw-alias-label-primary);border-radius:9px;padding:9px 11px;font-size:11.5px;margin-bottom:12px;line-height:1.6}
-.pn-spinner{width:13px;height:13px;border-radius:50%;border:2px solid color-mix(in srgb,var(--color-blue-500,#247bbf) 28%,transparent);border-top-color:var(--color-blue-500,#247bbf);animation:pn-spin .8s linear infinite;flex:none;display:inline-block}
-@keyframes pn-spin{to{transform:rotate(360deg)}}
-.pn-loading{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary);font-size:12px;padding:14px}
-.pn-overlay{position:fixed;inset:0;z-index:1200;background:#00000055;display:flex;align-items:center;justify-content:center;padding:18px}
-.pn-modal{width:min(580px,100%);max-height:88vh;overflow-y:auto;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;box-shadow:0 24px 70px #0000003d}
-.pn-modal-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--dsw-alias-border-l2);position:sticky;top:0;background:var(--dsw-alias-bg-layer-1);z-index:1}
-.pn-modal-head b{font-size:14px;flex:1}
-.pn-modal-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-.pn-env{display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
-.pn-env-head{display:flex;align-items:center;gap:7px;font-size:12px}
-.pn-env-dot{width:7px;height:7px;border-radius:50%;flex:none}
-.pn-env-ok{background:var(--color-green-600,#2c8a55)}
-.pn-env-warn{background:#c2a05a}
-.pn-env-busy{background:var(--pn-accent);animation:pn-pulse 1.2s ease-in-out infinite}
-.pn-env-state{margin-left:auto;font-size:10.5px;color:var(--dsw-alias-label-secondary)}
-.pn-env-desc{font-size:11px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
-.pn-env-path{font-size:10px;color:var(--dsw-alias-label-tertiary);overflow-wrap:anywhere}
-.pn-env-actions{display:flex;gap:7px;margin-top:2px}
-.pn-env-run{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-.pn-env-run-head{font-size:10.5px;color:var(--dsw-alias-label-secondary)}
-.pn-env-error{color:var(--color-red-500,#c43d3d)}
-.pn-env-log{max-height:150px;overflow:auto;margin:0;padding:8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
-@keyframes pn-pulse{0%,100%{opacity:.45}50%{opacity:1}}
-.pn-field{display:flex;flex-direction:column;gap:5px}
-.pn-field>label{font-size:11px;color:var(--dsw-alias-label-secondary);font-weight:600}
-.pn-field>small{font-size:10.5px;color:var(--dsw-alias-label-tertiary);line-height:1.5}
-.pn-feed-help{font-size:10.5px;color:var(--dsw-alias-label-tertiary);line-height:1.6}
-.pn-feed-help a{color:var(--pn-accent);text-decoration:none;font-weight:600}
-.pn-feed-help a:hover{text-decoration:underline;text-underline-offset:2px}
-.pn-input{height:32px;padding:0 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:12px;outline:none;width:100%}
-.pn-input:focus{border-color:color-mix(in srgb,var(--pn-accent) 55%,var(--dsw-alias-border-l2))}
-.pn-input.mono{font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:11px}
-.pn-row{display:flex;gap:8px;align-items:center}
-.pn-row>*{min-width:0}
-.pn-row .pn-grow{flex:1}
-.pn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pn-modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:12px 16px;border-top:1px solid var(--dsw-alias-border-l2);position:sticky;bottom:0;background:var(--dsw-alias-bg-layer-1)}
-.pn-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1300;display:flex;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 36px));padding:9px 14px;border-radius:9px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 30px #00000033;animation:pn-toast-in .18s ease-out}
-.pn-toast-ok{border-color:color-mix(in srgb,var(--color-green-600,#2c8a55) 45%,transparent)}
-.pn-toast-error{border-color:color-mix(in srgb,var(--color-red-500,#c43d3d) 50%,transparent)}
-@keyframes pn-toast-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
-.pn-sidebar-icon{display:inline-flex;align-items:center;justify-content:center}
-.pn-compact{min-height:0}
-.pn-compact .pn-header{padding:9px 11px;gap:8px}
-.pn-compact .pn-logo{width:30px;height:30px;border-radius:9px}
-.pn-compact .pn-title{font-size:14px}
-.pn-compact .pn-head-actions{gap:4px}
-.pn-compact .pn-head-actions .pn-btn{height:28px;padding:0 8px;font-size:11px}
-.pn-compact .pn-body{display:block;min-height:0}
-.pn-compact .pn-side{height:100%;border-right:0}
-.pn-compact .pn-side-top{height:auto!important;max-height:52%;overflow:auto}
-.pn-compact .pn-feeds{grid-template-columns:repeat(auto-fill,minmax(116px,1fr));grid-auto-rows:44px}
-.pn-compact .pn-feed{padding:5px 7px;gap:6px}
-.pn-compact .pn-feed-avatar{width:26px;height:26px;border-radius:7px}
-.pn-compact .pn-detail{height:100%}
-.pn-compact-list .pn-detail{display:none}
-.pn-right-launcher{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
-.pn-right-launcher:hover{background:var(--dsw-alias-bg-secondary);color:var(--dsw-alias-label-primary)}
-.pn-right-launcher:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
-.pn-compact-detail .pn-side{display:none}
-.pn-compact .pn-detail-head{padding:10px 12px 0}
-.pn-compact .pn-detail-title{font-size:16px;line-height:1.35}
-.pn-compact .pn-detail-body{padding:12px 12px 28px}
-.pn-compact .pn-md{font-size:13px;line-height:1.75}
-.pn-compact .pn-compact-back{display:flex;align-items:center;gap:6px;margin-bottom:7px}
-.pn-compact .pn-tabs{gap:0;overflow-x:auto;scrollbar-width:none}
-.pn-compact .pn-tab{padding:7px 8px 8px;font-size:11.5px;white-space:nowrap}
-@media (max-width:760px){.pn-body{grid-template-columns:minmax(230px,44%) 7px minmax(0,1fr)}.pn-header{padding:10px 12px}.pn-detail-head{padding:12px 14px 0}.pn-detail-body{padding:12px 14px 32px}}
+.dpn-detail-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--dsw-alias-label-secondary);font-size:11px;margin-top:7px}
+.dpn-detail-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 0 10px}
+.dpn-lang-hint{font-size:10.5px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
+.dpn-lang-hint b{color:var(--dsw-alias-label-secondary);font-weight:600}
+.dpn-tabs{display:flex;align-items:center;gap:2px;padding:0;margin-top:2px}
+.dpn-tab{position:relative;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:8px 10px 9px;cursor:pointer;border-radius:6px 6px 0 0}
+.dpn-tab:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}
+.dpn-tab-on{color:var(--dsw-alias-label-primary);font-weight:620}
+.dpn-tab-on:after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:2px;border-radius:2px;background:var(--dpn-accent)}
+.dpn-tab-count{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);font-size:10px;margin-left:4px}
+.dpn-detail-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 40px}
+.dpn-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.dpn-toolbar .dpn-spacer{flex:1}
+.dpn-transcript{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.95;color:var(--dsw-alias-label-primary);margin:0;max-width:860px}
+.dpn-md{font-size:13.5px;line-height:1.8;max-width:820px;overflow-wrap:anywhere}
+.dpn-md .dpn-hl{background:color-mix(in srgb,#ffd97d 62%,transparent);color:inherit;padding:1px 2px;border-radius:3px;box-shadow:inset 0 -1px 0 color-mix(in srgb,#e0a92e 60%,transparent)}
+.dpn-md ::selection{background:color-mix(in srgb,#ffd97d 55%,transparent)}
+.dpn-hlbar{position:fixed;z-index:60;display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-2));border:1px solid var(--dsw-alias-border-l2);box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.dpn-hlbar button{display:flex;align-items:center;gap:4px;font-size:12px;padding:4px 9px;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);cursor:pointer;white-space:nowrap}
+.dpn-hlbar button:hover{background:color-mix(in srgb,#ffd97d 45%,transparent)}
+.dpn-editor{display:flex;flex-direction:column;gap:10px;max-width:900px}
+.dpn-editor textarea{width:100%;min-height:52vh;padding:12px 14px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12.5px;line-height:1.85;resize:vertical;outline:none}
+.dpn-editor textarea:focus{border-color:color-mix(in srgb,var(--dpn-accent) 55%,transparent)}
+.dpn-editor-hint{font-size:11.5px;color:var(--dsw-alias-label-tertiary);line-height:1.7}
+.dpn-hl-list{display:flex;flex-direction:column;gap:8px;max-width:820px}
+.dpn-hl-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,#ffd97d 16%,transparent);border:1px solid color-mix(in srgb,#e0a92e 28%,transparent);font-size:13.5px;line-height:1.75}
+.dpn-hl-index{flex:none;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:color-mix(in srgb,#e0a92e 40%,transparent);color:#3a2c07;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;font-variant-numeric:tabular-nums}
+.dpn-hl-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.dpn-hl-remove{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;margin-top:1px}
+.dpn-hl-remove:hover{background:color-mix(in srgb,#d9482b 12%,transparent);color:#b23b24}
+.dpn-hl-remove:disabled{opacity:.45;cursor:default}
+.dpn-btn-on{background:color-mix(in srgb,var(--dpn-accent) 16%,transparent);border-color:color-mix(in srgb,var(--dpn-accent) 45%,transparent);color:var(--dpn-accent)}
+.dpn-md h1{font-size:21px;line-height:1.35;margin:4px 0 14px;letter-spacing:-.02em}
+.dpn-md h2{font-size:16.5px;margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--dsw-alias-border-l2)}
+.dpn-md h3{font-size:14px;margin:18px 0 5px}
+.dpn-md h4{font-size:13px;margin:14px 0 4px}
+.dpn-md p{margin:8px 0}
+.dpn-md ul,.dpn-md ol{margin:6px 0 10px;padding-left:22px}
+.dpn-md li{margin:3px 0}
+.dpn-md blockquote{margin:10px 0;padding:2px 12px;border-left:3px solid color-mix(in srgb,var(--dpn-accent) 55%,transparent);color:var(--dsw-alias-label-secondary);background:color-mix(in srgb,var(--dpn-accent) 4%,transparent);border-radius:0 6px 6px 0}
+.dpn-md code{font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:.9em;padding:1px 4px;border-radius:4px;background:var(--dsw-alias-bg-layer-2)}
+.dpn-md pre{overflow:auto;padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l2)}
+.dpn-md pre code{padding:0;background:transparent}
+.dpn-md a{color:var(--dpn-accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--dpn-accent) 40%,transparent)}
+.dpn-md a:hover{border-bottom-color:var(--dpn-accent)}
+.dpn-desc{font-size:13.5px;line-height:1.9;color:var(--dsw-alias-label-primary);white-space:pre-wrap;max-width:860px;margin:0;opacity:.92}
+.dpn-cta{border:1px dashed color-mix(in srgb,var(--dpn-accent) 38%,var(--dsw-alias-border-l2));background:linear-gradient(135deg,var(--dpn-accent-soft),transparent 72%);border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;max-width:560px}
+.dpn-cta-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--dpn-accent) 14%,transparent);color:var(--dpn-accent)}
+.dpn-cta b{font-size:14px}
+.dpn-cta p{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.65}
+.dpn-job{border:1px solid color-mix(in srgb,var(--color-blue-500,#247bbf) 32%,var(--dsw-alias-border-l2));background:color-mix(in srgb,var(--color-blue-500,#247bbf) 6%,var(--dsw-alias-bg-layer-1));border-radius:10px;padding:10px 12px;margin-bottom:12px;max-width:820px}
+.dpn-job-head{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+.dpn-job-head .dpn-grow{flex:1}
+.dpn-job pre{max-height:170px;overflow:auto;margin:8px 0 0;padding:8px;border-radius:6px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 70%,transparent);font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:10.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
+.dpn-err{border:1px solid color-mix(in srgb,var(--color-red-500,#c43d3d) 35%,transparent);background:color-mix(in srgb,var(--color-red-500,#c43d3d) 7%,transparent);color:var(--dsw-alias-label-primary);border-radius:9px;padding:9px 11px;font-size:11.5px;margin-bottom:12px;line-height:1.6}
+.dpn-spinner{width:13px;height:13px;border-radius:50%;border:2px solid color-mix(in srgb,var(--color-blue-500,#247bbf) 28%,transparent);border-top-color:var(--color-blue-500,#247bbf);animation:dpn-spin .8s linear infinite;flex:none;display:inline-block}
+@keyframes dpn-spin{to{transform:rotate(360deg)}}
+.dpn-loading{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary);font-size:12px;padding:14px}
+.dpn-overlay{position:fixed;inset:0;z-index:1200;background:#00000055;display:flex;align-items:center;justify-content:center;padding:18px}
+.dpn-modal{width:min(580px,100%);max-height:88vh;overflow-y:auto;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;box-shadow:0 24px 70px #0000003d}
+.dpn-modal-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--dsw-alias-border-l2);position:sticky;top:0;background:var(--dsw-alias-bg-layer-1);z-index:1}
+.dpn-modal-head b{font-size:14px;flex:1}
+.dpn-modal-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.dpn-env{display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:10px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
+.dpn-env-head{display:flex;align-items:center;gap:7px;font-size:12px}
+.dpn-env-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dpn-env-ok{background:var(--color-green-600,#2c8a55)}
+.dpn-env-warn{background:#c2a05a}
+.dpn-env-busy{background:var(--dpn-accent);animation:dpn-pulse 1.2s ease-in-out infinite}
+.dpn-env-state{margin-left:auto;font-size:10.5px;color:var(--dsw-alias-label-secondary)}
+.dpn-env-desc{font-size:11px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
+.dpn-env-path{font-size:10px;color:var(--dsw-alias-label-tertiary);overflow-wrap:anywhere}
+.dpn-env-actions{display:flex;gap:7px;margin-top:2px}
+.dpn-env-run{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.dpn-env-run-head{font-size:10.5px;color:var(--dsw-alias-label-secondary)}
+.dpn-env-error{color:var(--color-red-500,#c43d3d)}
+.dpn-env-log{max-height:150px;overflow:auto;margin:0;padding:8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);font-family:var(--ds-font-family-code,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
+@keyframes dpn-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.dpn-field{display:flex;flex-direction:column;gap:5px}
+.dpn-field>label{font-size:11px;color:var(--dsw-alias-label-secondary);font-weight:600}
+.dpn-field>small{font-size:10.5px;color:var(--dsw-alias-label-tertiary);line-height:1.5}
+.dpn-feed-help{font-size:10.5px;color:var(--dsw-alias-label-tertiary);line-height:1.6}
+.dpn-feed-help a{color:var(--dpn-accent);text-decoration:none;font-weight:600}
+.dpn-feed-help a:hover{text-decoration:underline;text-underline-offset:2px}
+.dpn-input{height:32px;padding:0 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:12px;outline:none;width:100%}
+.dpn-input:focus{border-color:color-mix(in srgb,var(--dpn-accent) 55%,var(--dsw-alias-border-l2))}
+.dpn-input.mono{font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:11px}
+.dpn-row{display:flex;gap:8px;align-items:center}
+.dpn-row>*{min-width:0}
+.dpn-row .dpn-grow{flex:1}
+.dpn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dpn-modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:12px 16px;border-top:1px solid var(--dsw-alias-border-l2);position:sticky;bottom:0;background:var(--dsw-alias-bg-layer-1)}
+.dpn-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1300;display:flex;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 36px));padding:9px 14px;border-radius:9px;font-size:12px;line-height:1.5;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 30px #00000033;animation:dpn-toast-in .18s ease-out}
+.dpn-toast-ok{border-color:color-mix(in srgb,var(--color-green-600,#2c8a55) 45%,transparent)}
+.dpn-toast-error{border-color:color-mix(in srgb,var(--color-red-500,#c43d3d) 50%,transparent)}
+@keyframes dpn-toast-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.dpn-sidebar-icon{display:inline-flex;align-items:center;justify-content:center}
+.dpn-compact{min-height:0}
+.dpn-compact .dpn-header{padding:9px 11px;gap:8px}
+.dpn-compact .dpn-logo{width:30px;height:30px;border-radius:9px}
+.dpn-compact .dpn-title{font-size:14px}
+.dpn-compact .dpn-head-actions{gap:4px}
+.dpn-compact .dpn-head-actions .dpn-btn{height:28px;padding:0 8px;font-size:11px}
+.dpn-compact .dpn-body{display:block;min-height:0}
+.dpn-compact .dpn-side{height:100%;border-right:0}
+.dpn-compact .dpn-side-top{height:auto!important;max-height:52%;overflow:auto}
+.dpn-compact .dpn-feeds{grid-template-columns:repeat(auto-fill,minmax(116px,1fr));grid-auto-rows:44px}
+.dpn-compact .dpn-feed{padding:5px 7px;gap:6px}
+.dpn-compact .dpn-feed-avatar{width:26px;height:26px;border-radius:7px}
+.dpn-compact .dpn-detail{height:100%}
+.dpn-compact-list .dpn-detail{display:none}
+.dpn-right-launcher{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.dpn-right-launcher:hover{background:var(--dsw-alias-bg-secondary);color:var(--dsw-alias-label-primary)}
+.dpn-right-launcher:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
+.dpn-compact-detail .dpn-side{display:none}
+.dpn-compact .dpn-detail-head{padding:10px 12px 0}
+.dpn-compact .dpn-detail-title{font-size:16px;line-height:1.35}
+.dpn-compact .dpn-detail-body{padding:12px 12px 28px}
+.dpn-compact .dpn-md{font-size:13px;line-height:1.75}
+.dpn-compact .dpn-compact-back{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.dpn-compact .dpn-tabs{gap:0;overflow-x:auto;scrollbar-width:none}
+.dpn-compact .dpn-tab{padding:7px 8px 8px;font-size:11.5px;white-space:nowrap}
+@media (max-width:760px){.dpn-body{grid-template-columns:minmax(230px,44%) 7px minmax(0,1fr)}.dpn-header{padding:10px 12px}.dpn-detail-head{padding:12px 14px 0}.dpn-detail-body{padding:12px 14px 32px}}
 `;
       document.head.appendChild(style);
     }
@@ -307,7 +307,7 @@ window.__ModuleLoader__.load({
 
     function SidebarIcon(props) {
       const size = typeof props?.size === 'number' ? props.size : 18;
-      return h('span', { className: 'pn-sidebar-icon' }, h(Icon, { name: 'mic', size }));
+      return h('span', { className: 'dpn-sidebar-icon' }, h(Icon, { name: 'mic', size }));
     }
 
     function routeUrl(path) {
@@ -405,7 +405,7 @@ window.__ModuleLoader__.load({
       text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       // == may wrap **bold**, so allow one nested level inside the markers.
       // A highlight may wrap across a soft line break inside one paragraph.
-      text = text.replace(/==([^=]+?)==/g, (match, inner) => `<mark class="pn-hl">${inner}</mark>`);
+      text = text.replace(/==([^=]+?)==/g, (match, inner) => `<mark class="dpn-hl">${inner}</mark>`);
       text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
       text = text.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noreferrer">$2</a>');
       return text;
@@ -819,14 +819,14 @@ window.__ModuleLoader__.load({
         'button',
         {
           type: 'button',
-          className: `pn-feed${active ? ' pn-feed-on' : ''}`,
+          className: `dpn-feed${active ? ' dpn-feed-on' : ''}`,
           onClick: onSelect,
           onContextMenu,
           title: `${feed.title}${feed.category ? ` · ${feed.category}` : ''}`,
         },
         h(
           'div',
-          { className: 'pn-feed-avatar' },
+          { className: 'dpn-feed-avatar' },
           h('span', null, String(feed.title || '?').slice(0, 1)),
           feed.image
             ? h('img', {
@@ -842,18 +842,18 @@ window.__ModuleLoader__.load({
         ),
         h(
           'div',
-          { className: 'pn-feed-copy' },
-          h('div', { className: 'pn-feed-name' }, feed.title || '未命名播客'),
+          { className: 'dpn-feed-copy' },
+          h('div', { className: 'dpn-feed-name' }, feed.title || '未命名播客'),
           h(
             'div',
-            { className: 'pn-feed-meta' },
+            { className: 'dpn-feed-meta' },
             `${feed.stats?.episodeCount || 0} 集${feed.stats?.transcriptCount ? ` · ${feed.stats.transcriptCount} 稿` : ''}`,
           ),
         ),
         feed.stats?.unreadCount
           ? h(
               'span',
-              { className: 'pn-new-dot', title: `${feed.stats.unreadCount} 集未读` },
+              { className: 'dpn-new-dot', title: `${feed.stats.unreadCount} 集未读` },
               feed.stats.unreadCount > 99 ? '99+' : String(feed.stats.unreadCount),
             )
           : null,
@@ -867,20 +867,20 @@ window.__ModuleLoader__.load({
         'button',
         {
           type: 'button',
-          className: `pn-ep${active ? ' pn-ep-on' : ''}${unread ? ' pn-ep-unread' : ''}${readInQueue ? ' pn-ep-read' : ''}${episode.starred ? ' pn-ep-starred' : ''}`,
+          className: `dpn-ep${active ? ' dpn-ep-on' : ''}${unread ? ' dpn-ep-unread' : ''}${readInQueue ? ' dpn-ep-read' : ''}${episode.starred ? ' dpn-ep-starred' : ''}`,
           onClick: onSelect,
           onContextMenu,
           title: episode.starred ? '已标星' : undefined,
         },
-        unread ? h('span', { className: 'pn-unread-dot', 'aria-label': '未读' }) : null,
-        episode.starred ? h('span', { className: 'pn-star-badge', 'aria-label': '已标星' }, h(Icon, { name: 'star', size: 13 })) : null,
-        h('div', { className: 'pn-ep-title' }, episode.title || '未命名单集'),
-        episode.snippet ? h('div', { className: 'pn-ep-snippet' }, episode.snippet) : null,
+        unread ? h('span', { className: 'dpn-unread-dot', 'aria-label': '未读' }) : null,
+        episode.starred ? h('span', { className: 'dpn-star-badge', 'aria-label': '已标星' }, h(Icon, { name: 'star', size: 13 })) : null,
+        h('div', { className: 'dpn-ep-title' }, episode.title || '未命名单集'),
+        episode.snippet ? h('div', { className: 'dpn-ep-snippet' }, episode.snippet) : null,
         h(
           'div',
-          { className: 'pn-ep-meta' },
-          readInQueue ? h('span', { className: 'pn-ep-readtag' }, '已读') : null,
-          showFeed && episode.feedTitle ? h('span', { className: 'pn-ep-feed' }, episode.feedTitle) : null,
+          { className: 'dpn-ep-meta' },
+          readInQueue ? h('span', { className: 'dpn-ep-readtag' }, '已读') : null,
+          showFeed && episode.feedTitle ? h('span', { className: 'dpn-ep-feed' }, episode.feedTitle) : null,
           episode.pubDate ? h('span', null, fmtDate(episode.pubDate)) : null,
           episode.duration ? h('span', null, fmtDuration(episode.duration)) : null,
           episode.episodeNumber ? h('span', null, `第 ${episode.episodeNumber} 期`) : null,
@@ -888,9 +888,9 @@ window.__ModuleLoader__.load({
         episodeHasTranscript(episode) || episodeHasNotes(episode)
           ? h(
               'div',
-              { className: 'pn-ep-badges' },
-              episodeHasTranscript(episode) ? h('span', { className: 'pn-badge pn-badge-doc' }, h(Icon, { name: 'file', size: 9 }), '逐字稿') : null,
-              episodeHasNotes(episode) ? h('span', { className: 'pn-badge pn-badge-note' }, h(Icon, { name: 'book', size: 9 }), '笔记') : null,
+              { className: 'dpn-ep-badges' },
+              episodeHasTranscript(episode) ? h('span', { className: 'dpn-badge dpn-badge-doc' }, h(Icon, { name: 'file', size: 9 }), '逐字稿') : null,
+              episodeHasNotes(episode) ? h('span', { className: 'dpn-badge dpn-badge-note' }, h(Icon, { name: 'book', size: 9 }), '笔记') : null,
             )
           : null,
       );
@@ -899,7 +899,7 @@ window.__ModuleLoader__.load({
     function Empty({ icon, title, text, children }) {
       return h(
         'div',
-        { className: 'pn-empty' },
+        { className: 'dpn-empty' },
         h(Icon, { name: icon, size: 26 }),
         h('b', null, title),
         text ? h('div', null, text) : null,
@@ -913,14 +913,14 @@ window.__ModuleLoader__.load({
       const elapsed = Math.max(0, Math.floor((Date.now() - job.startedAt) / 1000));
       return h(
         'div',
-        { className: 'pn-job' },
+        { className: 'dpn-job' },
         h(
           'div',
-          { className: 'pn-job-head' },
-          h('span', { className: 'pn-spinner' }),
-          h('span', { className: 'pn-grow' }, label),
+          { className: 'dpn-job-head' },
+          h('span', { className: 'dpn-spinner' }),
+          h('span', { className: 'dpn-grow' }, label),
           h('span', { style: { color: 'var(--dsw-alias-label-secondary)', fontWeight: 400 } }, `${Math.floor(elapsed / 60)} 分 ${elapsed % 60} 秒`),
-          h('button', { type: 'button', className: 'pn-btn pn-btn-sm pn-btn-ghost', onClick: onCancel }, '取消'),
+          h('button', { type: 'button', className: 'dpn-btn dpn-btn-sm dpn-btn-ghost', onClick: onCancel }, '取消'),
         ),
         job.log ? h('pre', null, tail(job.log, 1500)) : null,
       );
@@ -975,21 +975,21 @@ window.__ModuleLoader__.load({
       };
       return h(
         'div',
-        { className: 'pn-editor' },
+        { className: 'dpn-editor' },
         h(
           'div',
-          { className: 'pn-toolbar' },
+          { className: 'dpn-toolbar' },
           h('span', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11 } }, '编辑 Markdown 原文'),
-          h('span', { className: 'pn-spacer' }),
+          h('span', { className: 'dpn-spacer' }),
           h(
             'button',
-            { type: 'button', className: 'pn-btn pn-btn-sm', onClick: wrapSelection },
+            { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: wrapSelection },
             h(Icon, { name: 'highlighter', size: 12 }),
             '高亮选中',
           ),
           h(
             'button',
-            { type: 'button', className: 'pn-btn pn-btn-sm', onClick: () => insert('\n## 小节标题\n\n') },
+            { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => insert('\n## 小节标题\n\n') },
             '插入小节',
           ),
         ),
@@ -1001,18 +1001,18 @@ window.__ModuleLoader__.load({
         }),
         h(
           'div',
-          { className: 'pn-editor-hint' },
+          { className: 'dpn-editor-hint' },
           '高亮用 ==文字== 标记，保存后会写回同一个 .md 文件，任何 Markdown 软件都能识别。',
         ),
         h(
           'div',
-          { className: 'pn-toolbar', style: { marginTop: 4 } },
+          { className: 'dpn-toolbar', style: { marginTop: 4 } },
           h('span', { style: { color: 'var(--dsw-alias-label-tertiary)', fontSize: 11 } }, `${text.length} 字`),
-          h('span', { className: 'pn-spacer' }),
-          h('button', { type: 'button', className: 'pn-btn pn-btn-sm pn-btn-ghost', onClick: onCancel, disabled: saving }, '取消'),
+          h('span', { className: 'dpn-spacer' }),
+          h('button', { type: 'button', className: 'dpn-btn dpn-btn-sm dpn-btn-ghost', onClick: onCancel, disabled: saving }, '取消'),
           h(
             'button',
-            { type: 'button', className: 'pn-btn pn-btn-sm', onClick: () => onSave(text), disabled: saving || !text.trim() },
+            { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => onSave(text), disabled: saving || !text.trim() },
             saving ? '保存中…' : '保存',
           ),
         ),
@@ -1149,73 +1149,73 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         {
-          className: 'pn-overlay',
+          className: 'dpn-overlay',
           onMouseDown: (event) => {
             if (event.target === event.currentTarget) onClose();
           },
         },
         h(
           'div',
-          { className: 'pn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '播客笔记设置' },
+          { className: 'dpn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '播客笔记设置' },
           h(
             'div',
-            { className: 'pn-modal-head' },
+            { className: 'dpn-modal-head' },
             h(Icon, { name: 'settings', size: 16 }),
             h('b', null, '播客笔记设置'),
-            h('button', { type: 'button', className: 'pn-btn pn-btn-ghost pn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
           ),
           h(
             'div',
-            { className: 'pn-modal-body' },
+            { className: 'dpn-modal-body' },
             h(
               'div',
-              { className: 'pn-env' },
+              { className: 'dpn-env' },
               h(
                 'div',
-                { className: 'pn-env-head' },
+                { className: 'dpn-env-head' },
                 h('span', {
-                  className: `pn-env-dot ${env?.ready ? 'pn-env-ok' : env?.installing ? 'pn-env-busy' : 'pn-env-warn'}`,
+                  className: `dpn-env-dot ${env?.ready ? 'dpn-env-ok' : env?.installing ? 'dpn-env-busy' : 'dpn-env-warn'}`,
                 }),
                 h('b', null, '转写环境'),
                 h(
                   'span',
-                  { className: 'pn-env-state' },
+                  { className: 'dpn-env-state' },
                   !env ? '检查中…' : env.ready ? '已就绪' : env.installing ? '正在安装…' : '未安装',
                 ),
               ),
               h(
                 'div',
-                { className: 'pn-env-desc' },
+                { className: 'dpn-env-desc' },
                 env?.ready
                   ? `${env.source === 'configured' ? '使用已有的 Python 环境' : '使用插件准备的 Python 环境'}，可以直接获取逐字稿。`
                   : '获取逐字稿需要在本机装一次语音识别环境（FunASR，本地离线，不消耗模型额度）。首次约 2GB、10–20 分钟；点下面的按钮，插件会自动下载并配置，不需要打开终端。',
               ),
               env?.ready && env.pythonPath
-                ? h('div', { className: 'pn-env-path mono', title: env.pythonPath }, env.pythonPath)
+                ? h('div', { className: 'dpn-env-path mono', title: env.pythonPath }, env.pythonPath)
                 : null,
               !env?.ready && !env?.installing && env?.canAutoInstall
                 ? h(
                     'div',
-                    { className: 'pn-env-actions' },
+                    { className: 'dpn-env-actions' },
                     h(
                       'button',
-                      { type: 'button', className: 'pn-btn pn-btn-primary', onClick: startEnv },
+                      { type: 'button', className: 'dpn-btn dpn-btn-primary', onClick: startEnv },
                       '一键准备转写环境',
                     ),
                   )
                 : null,
               !env?.ready && !env?.installing && env?.canAutoInstall === false
-                ? h('div', { className: 'pn-err' }, '当前系统暂不支持自动安装，请手动准备 Python 3.9+ 环境。')
+                ? h('div', { className: 'dpn-err' }, '当前系统暂不支持自动安装，请手动准备 Python 3.9+ 环境。')
                 : null,
               env?.installing
                 ? h(
                     'div',
-                    { className: 'pn-env-run' },
-                    h('div', { className: 'pn-env-run-head' }, '正在安装，请保持网络连接，别关掉这个面板'),
-                    h('pre', { className: 'pn-env-log' }, envLog(env.installing) || '准备中…'),
+                    { className: 'dpn-env-run' },
+                    h('div', { className: 'dpn-env-run-head' }, '正在安装，请保持网络连接，别关掉这个面板'),
+                    h('pre', { className: 'dpn-env-log' }, envLog(env.installing) || '准备中…'),
                     h(
                       'button',
-                      { type: 'button', className: 'pn-btn pn-btn-ghost', onClick: cancelEnv },
+                      { type: 'button', className: 'dpn-btn dpn-btn-ghost', onClick: cancelEnv },
                       '取消安装',
                     ),
                   )
@@ -1223,36 +1223,36 @@ window.__ModuleLoader__.load({
               !env?.ready && !env?.installing && env?.lastJob?.status === 'error'
                 ? h(
                     'div',
-                    { className: 'pn-env-run' },
-                    h('div', { className: 'pn-env-run-head pn-env-error' }, `上次安装失败：${env.lastJob.error || '未知错误'}`),
-                    h('pre', { className: 'pn-env-log' }, envLog(env.lastJob) || '没有日志'),
+                    { className: 'dpn-env-run' },
+                    h('div', { className: 'dpn-env-run-head dpn-env-error' }, `上次安装失败：${env.lastJob.error || '未知错误'}`),
+                    h('pre', { className: 'dpn-env-log' }, envLog(env.lastJob) || '没有日志'),
                   )
                 : null,
-              env?.error ? h('div', { className: 'pn-err' }, env.error) : null,
+              env?.error ? h('div', { className: 'dpn-err' }, env.error) : null,
             ),
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, '数据目录'),
               h(
                 'div',
-                { className: 'pn-row' },
+                { className: 'dpn-row' },
                 h('input', {
-                  className: 'pn-input mono pn-grow',
+                  className: 'dpn-input mono dpn-grow',
                   value: form.dataDir || '',
                   onChange: (event) => update('dataDir', event.target.value),
                   spellCheck: false,
                 }),
-                h('button', { type: 'button', className: 'pn-btn pn-btn-icon', onClick: () => reveal('data'), title: '在 Finder 中打开' }, h(Icon, { name: 'folder', size: 15 })),
+                h('button', { type: 'button', className: 'dpn-btn dpn-btn-icon', onClick: () => reveal('data'), title: '在 Finder 中打开' }, h(Icon, { name: 'folder', size: 15 })),
               ),
               h('small', null, '订阅、节目、逐字稿和笔记都存在这里。默认在工作区的 podcast-data。'),
             ),
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, 'Python 解释器'),
               h('input', {
-                className: 'pn-input mono',
+                className: 'dpn-input mono',
                 value: form.pythonPath || '',
                 onChange: (event) => update('pythonPath', event.target.value),
                 spellCheck: false,
@@ -1261,10 +1261,10 @@ window.__ModuleLoader__.load({
             ),
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, '转写脚本'),
               h('input', {
-                className: 'pn-input mono',
+                className: 'dpn-input mono',
                 value: form.scriptPath || '',
                 onChange: (event) => update('scriptPath', event.target.value),
                 spellCheck: false,
@@ -1272,10 +1272,10 @@ window.__ModuleLoader__.load({
             ),
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, '专家访谈笔记 skill'),
               h('input', {
-                className: 'pn-input mono',
+                className: 'dpn-input mono',
                 value: form.notesSkillPath || '',
                 onChange: (event) => update('notesSkillPath', event.target.value),
                 spellCheck: false,
@@ -1284,15 +1284,15 @@ window.__ModuleLoader__.load({
             ),
             h(
               'div',
-              { className: 'pn-grid2' },
+              { className: 'dpn-grid2' },
               h(
                 'div',
-                { className: 'pn-field' },
+                { className: 'dpn-field' },
                 h('label', null, '模型服务'),
                 h(
                   'select',
                   {
-                    className: 'pn-input',
+                    className: 'dpn-input',
                     value: form.provider || '',
                     onChange: (event) => {
                       const provider = event.target.value;
@@ -1305,32 +1305,32 @@ window.__ModuleLoader__.load({
               ),
               h(
                 'div',
-                { className: 'pn-field' },
+                { className: 'dpn-field' },
                 h('label', null, '模型'),
                 form.provider
                   ? h(
                       'select',
                       {
-                        className: 'pn-input',
+                        className: 'dpn-input',
                         value: form.model || '',
                         onChange: (event) => update('model', event.target.value),
                       },
                       h('option', { value: '' }, '选择模型'),
                       providerModels.map((model) => h('option', { key: model.id, value: model.id }, model.name || model.id)),
                     )
-                  : h('input', { className: 'pn-input', value: '使用当前默认模型', disabled: true }),
+                  : h('input', { className: 'dpn-input', value: '使用当前默认模型', disabled: true }),
               ),
             ),
             h('small', { style: { marginTop: '-6px', color: 'var(--dsw-alias-label-tertiary)', fontSize: '10.5px' } }, 'AI 笔记和模型路由都跟随这里；留空则用 DSH 当前选中的模型。'),
             h(
               'div',
-              { className: 'pn-grid2' },
+              { className: 'dpn-grid2' },
               h(
                 'div',
-                { className: 'pn-field' },
+                { className: 'dpn-field' },
                 h('label', null, '自动刷新间隔（分钟）'),
                 h('input', {
-                  className: 'pn-input',
+                  className: 'dpn-input',
                   type: 'number',
                   min: 5,
                   max: 1440,
@@ -1340,10 +1340,10 @@ window.__ModuleLoader__.load({
               ),
               h(
                 'div',
-                { className: 'pn-field' },
+                { className: 'dpn-field' },
                 h('label', null, '笔记最大 token'),
                 h('input', {
-                  className: 'pn-input',
+                  className: 'dpn-input',
                   type: 'number',
                   min: 1024,
                   max: 16384,
@@ -1354,14 +1354,14 @@ window.__ModuleLoader__.load({
               ),
             ),
             warnings.length
-              ? h('div', { className: 'pn-err' }, warnings.map((warning) => h('div', { key: warning }, warning)))
+              ? h('div', { className: 'dpn-err' }, warnings.map((warning) => h('div', { key: warning }, warning)))
               : null,
           ),
           h(
             'div',
-            { className: 'pn-modal-foot' },
-            h('button', { type: 'button', className: 'pn-btn', onClick: onClose }, '取消'),
-            h('button', { type: 'button', className: 'pn-btn pn-btn-primary', disabled: saving, onClick: save }, saving ? '保存中…' : '保存设置'),
+            { className: 'dpn-modal-foot' },
+            h('button', { type: 'button', className: 'dpn-btn', onClick: onClose }, '取消'),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-primary', disabled: saving, onClick: save }, saving ? '保存中…' : '保存设置'),
           ),
         ),
       );
@@ -1387,7 +1387,7 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         {
-          className: 'pn-menu',
+          className: 'dpn-menu',
           style: { left: menu.x, top: menu.y },
           onMouseDown: (event) => event.stopPropagation(),
           onContextMenu: (event) => event.preventDefault(),
@@ -1398,7 +1398,7 @@ window.__ModuleLoader__.load({
             {
               type: 'button',
               key: `${item.label}-${index}`,
-              className: item.danger ? 'pn-menu-danger' : '',
+              className: item.danger ? 'dpn-menu-danger' : '',
               onClick: () => {
                 onClose();
                 item.onClick();
@@ -1439,32 +1439,32 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         {
-          className: 'pn-overlay',
+          className: 'dpn-overlay',
           onMouseDown: (event) => {
             if (event.target === event.currentTarget) onClose();
           },
         },
         h(
           'div',
-          { className: 'pn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '修改播客分类' },
+          { className: 'dpn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '修改播客分类' },
           h(
             'div',
-            { className: 'pn-modal-head' },
+            { className: 'dpn-modal-head' },
             h(Icon, { name: 'tag', size: 16 }),
             h('b', null, '修改播客分类'),
-            h('button', { type: 'button', className: 'pn-btn pn-btn-ghost pn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
           ),
           h(
             'div',
-            { className: 'pn-modal-body' },
+            { className: 'dpn-modal-body' },
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, `${feed?.title || '这个播客'} 的分类`),
               h(
                 'select',
                 {
-                  className: 'pn-input',
+                  className: 'dpn-input',
                   autoFocus: true,
                   value,
                   onChange: (event) => setValue(event.target.value),
@@ -1474,7 +1474,7 @@ window.__ModuleLoader__.load({
               ),
               isCustom
                 ? h('input', {
-                    className: 'pn-input',
+                    className: 'dpn-input',
                     style: { marginTop: 7 },
                     value: custom,
                     placeholder: '输入新分类名称',
@@ -1490,9 +1490,9 @@ window.__ModuleLoader__.load({
           ),
           h(
             'div',
-            { className: 'pn-modal-foot' },
-            h('button', { type: 'button', className: 'pn-btn', onClick: onClose }, '取消'),
-            h('button', { type: 'button', className: 'pn-btn pn-btn-primary', disabled: saving, onClick: save }, saving ? '保存中…' : '保存分类'),
+            { className: 'dpn-modal-foot' },
+            h('button', { type: 'button', className: 'dpn-btn', onClick: onClose }, '取消'),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-primary', disabled: saving, onClick: save }, saving ? '保存中…' : '保存分类'),
           ),
         ),
       );
@@ -1551,30 +1551,30 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         {
-          className: 'pn-overlay',
+          className: 'dpn-overlay',
           onMouseDown: (event) => {
             if (event.target === event.currentTarget) onClose();
           },
         },
         h(
           'div',
-          { className: 'pn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '添加播客' },
+          { className: 'dpn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '添加播客' },
           h(
             'div',
-            { className: 'pn-modal-head' },
+            { className: 'dpn-modal-head' },
             h(Icon, { name: 'rss', size: 16 }),
             h('b', null, '添加播客 RSS'),
-            h('button', { type: 'button', className: 'pn-btn pn-btn-ghost pn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
           ),
           h(
             'div',
-            { className: 'pn-modal-body' },
+            { className: 'dpn-modal-body' },
             h(
               'div',
-              { className: 'pn-field' },
+              { className: 'dpn-field' },
               h('label', null, 'RSS 地址'),
               h('input', {
-                className: 'pn-input mono',
+                className: 'dpn-input mono',
                 autoFocus: true,
                 placeholder: 'https://feed.xyzfm.space/…',
                 value: url,
@@ -1594,7 +1594,7 @@ window.__ModuleLoader__.load({
               }),
               h(
                 'div',
-                { className: 'pn-feed-help' },
+                { className: 'dpn-feed-help' },
                 '不知道 RSS 地址？去 ',
                 h(
                   'a',
@@ -1619,7 +1619,7 @@ window.__ModuleLoader__.load({
                   null,
                   h(
                     'div',
-                    { className: 'pn-probe' },
+                    { className: 'dpn-probe' },
                     h('b', null, probe.title || '未命名播客'),
                     probe.author ? `作者：${probe.author}` : null,
                     probe.author ? h('br') : null,
@@ -1627,18 +1627,18 @@ window.__ModuleLoader__.load({
                   ),
                   h(
                     'div',
-                    { className: 'pn-field' },
+                    { className: 'dpn-field' },
                     h('label', null, '这个播客的分类'),
                     h(
                       'div',
-                      { className: 'pn-cat-options' },
+                      { className: 'dpn-cat-options' },
                       options.map((name) =>
                         h(
                           'button',
                           {
                             type: 'button',
                             key: name,
-                            className: `pn-cat-option${!custom.trim() && category === name ? ' pn-cat-option-on' : ''}`,
+                            className: `dpn-cat-option${!custom.trim() && category === name ? ' dpn-cat-option-on' : ''}`,
                             onClick: () => {
                               setCategory(name);
                               setCustom('');
@@ -1649,15 +1649,15 @@ window.__ModuleLoader__.load({
                       ),
                     ),
                     h('input', {
-                      className: 'pn-input',
+                      className: 'dpn-input',
                       value: custom,
-                      list: 'pn-category-names',
+                      list: 'dpn-category-names',
                       placeholder: '或者输入自定义分类',
                       onChange: (event) => setCustom(event.target.value),
                     }),
                     h(
                       'datalist',
-                      { id: 'pn-category-names' },
+                      { id: 'dpn-category-names' },
                       options.map((name) => h('option', { key: name, value: name })),
                     ),
                     h('small', null, '一个播客只归入一个分类，之后也能改。'),
@@ -1667,12 +1667,12 @@ window.__ModuleLoader__.load({
           ),
           h(
             'div',
-            { className: 'pn-modal-foot' },
-            h('button', { type: 'button', className: 'pn-btn', onClick: onClose }, '取消'),
+            { className: 'dpn-modal-foot' },
+            h('button', { type: 'button', className: 'dpn-btn', onClick: onClose }, '取消'),
             probe
               ? h(
                   'button',
-                  { type: 'button', className: 'pn-btn', disabled: inspecting, onClick: inspect },
+                  { type: 'button', className: 'dpn-btn', disabled: inspecting, onClick: inspect },
                   inspecting ? '读取中…' : '重新读取',
                 )
               : null,
@@ -1680,7 +1680,7 @@ window.__ModuleLoader__.load({
               'button',
               {
                 type: 'button',
-                className: 'pn-btn pn-btn-primary',
+                className: 'dpn-btn dpn-btn-primary',
                 disabled: adding || inspecting || !url.trim(),
                 onClick: submit,
               },
@@ -1705,7 +1705,7 @@ window.__ModuleLoader__.load({
         if (this.state.error) {
           return h(
             'div',
-            { className: 'pn-root' },
+            { className: 'dpn-root' },
             h(
               'div',
               { style: { padding: 28 } },
@@ -1716,7 +1716,7 @@ window.__ModuleLoader__.load({
               }),
               h(
                 'button',
-                { type: 'button', className: 'pn-btn', onClick: () => this.setState({ error: null }) },
+                { type: 'button', className: 'dpn-btn', onClick: () => this.setState({ error: null }) },
                 '重试',
               ),
             ),
@@ -1732,7 +1732,7 @@ window.__ModuleLoader__.load({
         'button',
         {
           type: 'button',
-          className: 'pn-right-launcher',
+          className: 'dpn-right-launcher',
           title: '在右侧栏打开播客笔记',
           'aria-label': '在右侧栏打开播客笔记',
           onClick: onOpen,
@@ -2847,7 +2847,7 @@ window.__ModuleLoader__.load({
             return;
           }
           const anchor = selection?.anchorNode;
-          const host = anchor?.parentElement?.closest?.('.pn-md');
+          const host = anchor?.parentElement?.closest?.('.dpn-md');
           if (!host) {
             setHlSelection(null);
             return;
@@ -2876,12 +2876,12 @@ window.__ModuleLoader__.load({
       if (bootError) {
         return h(
           'div',
-          { className: 'pn-root' },
+          { className: 'dpn-root' },
           h(
             'div',
             { style: { padding: 28 } },
             h(Empty, { icon: 'alert', title: '无法连接播客笔记服务', text: bootError }),
-            h('div', { style: { marginTop: 4 } }, h('button', { type: 'button', className: 'pn-btn', onClick: () => location.reload() }, '重新加载页面')),
+            h('div', { style: { marginTop: 4 } }, h('button', { type: 'button', className: 'dpn-btn', onClick: () => location.reload() }, '重新加载页面')),
           ),
         );
       }
@@ -2889,8 +2889,8 @@ window.__ModuleLoader__.load({
       if (!state) {
         return h(
           'div',
-          { className: 'pn-root' },
-          h('div', { className: 'pn-loading' }, h('span', { className: 'pn-spinner' }), '正在加载播客库…'),
+          { className: 'dpn-root' },
+          h('div', { className: 'dpn-loading' }, h('span', { className: 'dpn-spinner' }), '正在加载播客库…'),
         );
       }
 
@@ -2900,29 +2900,29 @@ window.__ModuleLoader__.load({
 
       return h(
         'div',
-        { className: `pn-root${compact ? ' pn-compact' : ''}${compact && compactDetail ? ' pn-compact-detail' : ''}${compact && !compactDetail ? ' pn-compact-list' : ''}` },
+        { className: `dpn-root${compact ? ' dpn-compact' : ''}${compact && compactDetail ? ' dpn-compact-detail' : ''}${compact && !compactDetail ? ' dpn-compact-list' : ''}` },
         h(
           'header',
-          { className: 'pn-header' },
-          h('div', { className: 'pn-logo' }, h(Icon, { name: 'mic', size: 19 })),
+          { className: 'dpn-header' },
+          h('div', { className: 'dpn-logo' }, h(Icon, { name: 'mic', size: 19 })),
           h(
             'div',
-            { className: 'pn-heading' },
+            { className: 'dpn-heading' },
             h(
               'div',
-              { className: 'pn-title' },
+              { className: 'dpn-title' },
               '播客笔记',
               stats.unreadCount
                 ? h(
                     'span',
-                    { className: 'pn-new-dot', title: `${stats.unreadCount} 集未读` },
+                    { className: 'dpn-new-dot', title: `${stats.unreadCount} 集未读` },
                     stats.unreadCount > 99 ? '99+' : String(stats.unreadCount),
                   )
                 : null,
               h(
                 'span',
                 {
-                  className: 'pn-head-stat',
+                  className: 'dpn-head-stat',
                   title: `${feeds.length} 个播客 · ${stats.totalEpisodes || 0} 集 · ${stats.transcriptCount || 0} 份逐字稿 · ${stats.notesCount || 0} 篇笔记`,
                 },
                 `${stats.totalEpisodes || 0} 集`,
@@ -2930,7 +2930,7 @@ window.__ModuleLoader__.load({
             ),
             h(
               'div',
-              { className: 'pn-head-tabs' },
+              { className: 'dpn-head-tabs' },
               [
                 ['all', '全部', stats.totalEpisodes || 0],
                 ['unread', '未读', stats.unreadCount || 0],
@@ -2941,7 +2941,7 @@ window.__ModuleLoader__.load({
                   {
                     type: 'button',
                     key: value,
-                    className: `pn-view-tab${libraryView === value ? ' pn-view-tab-on' : ''}`,
+                    className: `dpn-view-tab${libraryView === value ? ' dpn-view-tab-on' : ''}`,
                     onClick: () => {
                       setLibraryView(value);
                       setQuery('');
@@ -2957,21 +2957,21 @@ window.__ModuleLoader__.load({
                     },
                   },
                   label,
-                  h('span', { className: 'pn-view-count' }, fmtCount(count)),
+                  h('span', { className: 'dpn-view-count' }, fmtCount(count)),
                 ),
               ),
             ),
           ),
           h(
             'div',
-            { className: 'pn-head-actions' },
-            refreshing ? h('span', { className: 'pn-spinner' }) : null,
+            { className: 'dpn-head-actions' },
+            refreshing ? h('span', { className: 'dpn-spinner' }) : null,
             !compact
               ? h(
                   'button',
                   {
                     type: 'button',
-                    className: `pn-btn pn-btn-ghost pn-btn-icon${sideCollapsed ? ' pn-btn-on' : ''}`,
+                    className: `dpn-btn dpn-btn-ghost dpn-btn-icon${sideCollapsed ? ' dpn-btn-on' : ''}`,
                     onClick: () => setSideCollapsed((value) => !value),
                     title: sideCollapsed ? '展开播客列表' : '收起播客列表',
                   },
@@ -2980,18 +2980,18 @@ window.__ModuleLoader__.load({
               : null,
             h(
               'button',
-              { type: 'button', className: 'pn-btn', onClick: () => refreshAll(), disabled: refreshing, title: '刷新全部播客' },
+              { type: 'button', className: 'dpn-btn', onClick: () => refreshAll(), disabled: refreshing, title: '刷新全部播客' },
               h(Icon, { name: 'refresh', size: 14 }),
               '刷新',
             ),
             h(
               'button',
-              { type: 'button', className: 'pn-btn pn-btn-ghost pn-btn-icon', onClick: () => setAddOpen(true), title: '添加播客 RSS' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: () => setAddOpen(true), title: '添加播客 RSS' },
               h(Icon, { name: 'plus', size: 16 }),
             ),
             h(
               'button',
-              { type: 'button', className: 'pn-btn pn-btn-ghost pn-btn-icon', onClick: () => setSettingsOpen(true), title: '设置' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: () => setSettingsOpen(true), title: '设置' },
               h(Icon, { name: 'settings', size: 16 }),
             ),
           ),
@@ -2999,25 +2999,25 @@ window.__ModuleLoader__.load({
         h(
           'div',
           {
-            className: `pn-body${!compact && sideCollapsed ? ' pn-side-collapsed' : ''}`,
+            className: `dpn-body${!compact && sideCollapsed ? ' dpn-side-collapsed' : ''}`,
             style: !compact
               ? { gridTemplateColumns: sideCollapsed ? 'minmax(0,1fr)' : `${sideWidth}px 7px minmax(0,1fr)` }
               : undefined,
           },
           h(
             'aside',
-            { className: `pn-side${libraryView !== 'all' ? ' pn-side-global' : ''}` },
+            { className: `dpn-side${libraryView !== 'all' ? ' dpn-side-global' : ''}` },
             h(
               'div',
-              { className: 'pn-side-top', style: { height: feedPaneHeight } },
+              { className: 'dpn-side-top', style: { height: feedPaneHeight } },
               h(
                 'div',
-                { className: 'pn-chips' },
+                { className: 'dpn-chips' },
                 h(
                   'button',
                   {
                     type: 'button',
-                    className: `pn-chip${category === '全部' ? ' pn-chip-on' : ''}`,
+                    className: `dpn-chip${category === '全部' ? ' dpn-chip-on' : ''}`,
                     onClick: () => setCategory('全部'),
                   },
                   `全部 ${feeds.length}`,
@@ -3028,7 +3028,7 @@ window.__ModuleLoader__.load({
                     {
                       type: 'button',
                       key: item.name,
-                      className: `pn-chip${category === item.name ? ' pn-chip-on' : ''}`,
+                      className: `dpn-chip${category === item.name ? ' dpn-chip-on' : ''}`,
                       onClick: () => setCategory(item.name),
                     },
                     `${item.name} ${item.count}`,
@@ -3037,7 +3037,7 @@ window.__ModuleLoader__.load({
               ),
               h(
                 'div',
-                { className: 'pn-feeds' },
+                { className: 'dpn-feeds' },
                 visibleFeeds.map((item) =>
                   h(FeedPill, {
                     key: item.id,
@@ -3064,12 +3064,12 @@ window.__ModuleLoader__.load({
                   }),
                 ),
                 visibleFeeds.length === 0
-                  ? h('div', { className: 'pn-empty', style: { padding: '9px 6px' } }, '这个分类下还没有播客')
+                  ? h('div', { className: 'dpn-empty', style: { padding: '9px 6px' } }, '这个分类下还没有播客')
                   : null,
               ),
             ),
             h('div', {
-              className: 'pn-feed-resizer',
+              className: 'dpn-feed-resizer',
               role: 'separator',
               'aria-orientation': 'horizontal',
               title: '拖动调整播客栏高度；双击恢复默认',
@@ -3079,10 +3079,10 @@ window.__ModuleLoader__.load({
             libraryView !== 'all'
               ? h(
                   'div',
-                  { className: 'pn-global-head' },
+                  { className: 'dpn-global-head' },
                   h(
                     'div',
-                    { className: 'pn-global-title' },
+                    { className: 'dpn-global-title' },
                     h('b', null, libraryView === 'unread' ? '所有未读' : '所有收藏'),
                     h('span', null, libraryView === 'unread' ? '按更新时间排序' : '按收藏顺序保留'),
                   ),
@@ -3091,7 +3091,7 @@ window.__ModuleLoader__.load({
                         'button',
                         {
                           type: 'button',
-                          className: 'pn-readall',
+                          className: 'dpn-readall',
                           onClick: markEverythingRead,
                           title: '把全部播客的单集都标为已读',
                         },
@@ -3102,10 +3102,10 @@ window.__ModuleLoader__.load({
               : null,
             h(
               'div',
-              { className: 'pn-list-tools' },
+              { className: 'dpn-list-tools' },
               h(
                 'div',
-                { className: 'pn-search' },
+                { className: 'dpn-search' },
                 h(Icon, { name: 'search', size: 13 }),
                 h('input', {
                   value: query,
@@ -3117,7 +3117,7 @@ window.__ModuleLoader__.load({
               libraryView === 'all'
                 ? h(
                     'select',
-                    { className: 'pn-filter', value: filter, onChange: (event) => setFilter(event.target.value), title: '筛选单集' },
+                    { className: 'dpn-filter', value: filter, onChange: (event) => setFilter(event.target.value), title: '筛选单集' },
                     h('option', { value: 'all' }, '全部'),
                     h('option', { value: 'unread' }, '未读'),
                     h('option', { value: 'starred' }, '星标'),
@@ -3130,7 +3130,7 @@ window.__ModuleLoader__.load({
             isSearch
               ? h(
                   'div',
-                  { className: 'pn-search-scope' },
+                  { className: 'dpn-search-scope' },
                   h('span', null, '搜索 '),
                   h('b', null, query.trim()),
                   h('span', null, '·'),
@@ -3149,9 +3149,9 @@ window.__ModuleLoader__.load({
               : null,
             h(
               'div',
-              { className: 'pn-episodes' },
+              { className: 'dpn-episodes' },
               displayLoading
-                ? h('div', { className: 'pn-loading' }, h('span', { className: 'pn-spinner' }), '正在读取节目…')
+                ? h('div', { className: 'dpn-loading' }, h('span', { className: 'dpn-spinner' }), '正在读取节目…')
                 : displayError
                   ? h(Empty, { icon: 'alert', title: '读取节目失败', text: displayError })
                   : displayEpisodes.length
@@ -3199,7 +3199,7 @@ window.__ModuleLoader__.load({
                               !query && filter === 'all' && feed
                                 ? h(
                                     'button',
-                                    { type: 'button', className: 'pn-btn pn-btn-sm', onClick: () => refreshAll(feed.id), disabled: refreshing },
+                                    { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => refreshAll(feed.id), disabled: refreshing },
                                     '刷新这个播客',
                                   )
                                 : null,
@@ -3207,7 +3207,7 @@ window.__ModuleLoader__.load({
             ),
           ),
           !compact ? h('div', {
-            className: 'pn-side-resizer',
+            className: 'dpn-side-resizer',
             role: 'separator',
             'aria-orientation': 'vertical',
             title: '拖动调整左侧宽度；双击恢复默认',
@@ -3216,13 +3216,13 @@ window.__ModuleLoader__.load({
           }) : null,
           h(
             'section',
-            { className: 'pn-detail' },
+            { className: 'dpn-detail' },
             !compact && sideCollapsed
               ? h(
                   'button',
                   {
                     type: 'button',
-                    className: 'pn-side-reveal',
+                    className: 'dpn-side-reveal',
                     onClick: () => setSideCollapsed(false),
                     title: '展开播客列表',
                     'aria-label': '展开播客列表',
@@ -3236,21 +3236,21 @@ window.__ModuleLoader__.load({
                   null,
                   h(
                     'div',
-                    { className: 'pn-detail-head' },
+                    { className: 'dpn-detail-head' },
                     compact
                       ? h(
                           'div',
-                          { className: 'pn-compact-back' },
+                          { className: 'dpn-compact-back' },
                           h(
                             'button',
-                            { type: 'button', className: 'pn-btn pn-btn-sm pn-btn-ghost', onClick: () => setCompactDetail(false) },
+                            { type: 'button', className: 'dpn-btn dpn-btn-sm dpn-btn-ghost', onClick: () => setCompactDetail(false) },
                             '← 单集列表',
                           ),
                         )
                       : null,
                     h(
                       'div',
-                      { className: 'pn-detail-eyebrow' },
+                      { className: 'dpn-detail-eyebrow' },
                       activeFeed?.title || selectedEpisode.feedTitle || '',
                       selectedEpisode.pubDate ? h('span', null, '·') : null,
                       selectedEpisode.pubDate ? h('span', null, fmtDate(selectedEpisode.pubDate)) : null,
@@ -3259,12 +3259,12 @@ window.__ModuleLoader__.load({
                     ),
                     h(
                       'h1',
-                      { className: 'pn-detail-title' },
+                      { className: 'dpn-detail-title' },
                       selectedEpisode.link
                         ? h(
                             'a',
                             {
-                              className: 'pn-title-link',
+                              className: 'dpn-title-link',
                               href: selectedEpisode.link,
                               title: '在小宇宙打开这一期',
                               onClick: (event) => {
@@ -3279,7 +3279,7 @@ window.__ModuleLoader__.load({
                     ),
                     h(
                       'div',
-                      { className: 'pn-detail-meta' },
+                      { className: 'dpn-detail-meta' },
                       selectedEpisode.episodeNumber ? h('span', null, `第 ${selectedEpisode.episodeNumber} 期`) : null,
                       selectedEpisode.link
                         ? h(
@@ -3290,7 +3290,7 @@ window.__ModuleLoader__.load({
                                 event.preventDefault();
                                 openExternal(selectedEpisode.link);
                               },
-                              style: { color: 'var(--pn-accent)', textDecoration: 'none' },
+                              style: { color: 'var(--dpn-accent)', textDecoration: 'none' },
                             },
                             '在小宇宙打开',
                           )
@@ -3301,13 +3301,13 @@ window.__ModuleLoader__.load({
                     ),
                     h(
                       'div',
-                      { className: 'pn-detail-actions' },
+                      { className: 'dpn-detail-actions' },
                       !hasTranscript
                         ? h(
                             'button',
                             {
                               type: 'button',
-                              className: 'pn-btn pn-btn-primary',
+                              className: 'dpn-btn dpn-btn-primary',
                               disabled: Boolean(activeJob) || busy === 'transcribe',
                               onClick: () => start('transcribe'),
                             },
@@ -3321,7 +3321,7 @@ window.__ModuleLoader__.load({
                               'button',
                               {
                                 type: 'button',
-                                className: 'pn-btn pn-btn-primary',
+                                className: 'dpn-btn dpn-btn-primary',
                                 disabled: Boolean(activeJob) || busy === 'notes',
                                 onClick: () => start('notes'),
                               },
@@ -3332,7 +3332,7 @@ window.__ModuleLoader__.load({
                               'button',
                               {
                                 type: 'button',
-                                className: 'pn-btn',
+                                className: 'dpn-btn',
                                 disabled: Boolean(activeJob),
                                 onClick: () => start('transcribe'),
                                 title: '重新转写这一集',
@@ -3342,14 +3342,14 @@ window.__ModuleLoader__.load({
                             ),
                           ),
                       !hasTranscript
-                        ? h('span', { className: 'pn-lang-hint' }, h('b', null, '仅支持中文'), '音频')
+                        ? h('span', { className: 'dpn-lang-hint' }, h('b', null, '仅支持中文'), '音频')
                         : null,
                       hasTranscript
                         ? h(
                             'button',
                             {
                               type: 'button',
-                              className: 'pn-btn pn-btn-ghost pn-btn-icon',
+                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
                               title: '打开逐字稿文件',
                               onClick: () => reveal(selectedEpisode.transcriptPath),
                             },
@@ -3361,7 +3361,7 @@ window.__ModuleLoader__.load({
                             'button',
                             {
                               type: 'button',
-                              className: 'pn-btn pn-btn-ghost pn-btn-icon',
+                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
                               title: '打开笔记文件',
                               onClick: () => reveal(selectedEpisode.notesPath),
                             },
@@ -3372,7 +3372,7 @@ window.__ModuleLoader__.load({
                         'button',
                         {
                           type: 'button',
-                          className: 'pn-btn pn-btn-ghost pn-btn-icon',
+                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
                           title: selectedEpisode.starred ? '取消星标' : '标星',
                           style: selectedEpisode.starred ? { color: '#d99a1b' } : undefined,
                           onClick: () => toggleStar(selectedEpisode),
@@ -3383,7 +3383,7 @@ window.__ModuleLoader__.load({
                         'button',
                         {
                           type: 'button',
-                          className: 'pn-btn pn-btn-ghost pn-btn-icon',
+                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
                           title: '删除逐字稿',
                           disabled: !hasTranscript,
                           onClick: () => removeArtifact('transcript'),
@@ -3393,17 +3393,17 @@ window.__ModuleLoader__.load({
                     ),
                     h(
                       'div',
-                      { className: 'pn-tabs' },
+                      { className: 'dpn-tabs' },
                       hasTranscript
                         ? h(
                             'button',
                             {
                               type: 'button',
-                              className: `pn-tab${currentTab === 'transcript' ? ' pn-tab-on' : ''}`,
+                              className: `dpn-tab${currentTab === 'transcript' ? ' dpn-tab-on' : ''}`,
                               onClick: () => setTab('transcript'),
                             },
                             '逐字稿',
-                            h('span', { className: 'pn-tab-count' }, selectedEpisode.transcriptChars ? `${Math.round(selectedEpisode.transcriptChars / 1000)}k` : ''),
+                            h('span', { className: 'dpn-tab-count' }, selectedEpisode.transcriptChars ? `${Math.round(selectedEpisode.transcriptChars / 1000)}k` : ''),
                           )
                         : null,
                       hasNotes
@@ -3411,13 +3411,13 @@ window.__ModuleLoader__.load({
                             'button',
                             {
                               type: 'button',
-                              className: `pn-tab${currentTab === 'notes' ? ' pn-tab-on' : ''}`,
+                              className: `dpn-tab${currentTab === 'notes' ? ' dpn-tab-on' : ''}`,
                               onClick: () => setTab('notes'),
                             },
                             '专家访谈笔记',
                             h(
                               'span',
-                              { className: 'pn-tab-count' },
+                              { className: 'dpn-tab-count' },
                               highlightCount > 0 ? `${highlightCount} 高亮` : '',
                             ),
                           )
@@ -3426,7 +3426,7 @@ window.__ModuleLoader__.load({
                         'button',
                         {
                           type: 'button',
-                          className: `pn-tab${currentTab === 'intro' ? ' pn-tab-on' : ''}`,
+                          className: `dpn-tab${currentTab === 'intro' ? ' dpn-tab-on' : ''}`,
                           onClick: () => setTab('intro'),
                         },
                         '节目简介',
@@ -3435,28 +3435,28 @@ window.__ModuleLoader__.load({
                   ),
                   h(
                     'div',
-                    { className: 'pn-detail-body', ref: detailBodyRef, onScroll: handleDetailScroll },
+                    { className: 'dpn-detail-body', ref: detailBodyRef, onScroll: handleDetailScroll },
                     activeJob ? h(JobCard, { job: activeJob, onCancel: () => cancelJob(activeJob) }) : null,
-                    lastErrorJob ? h('div', { className: 'pn-err' }, `上一次任务失败：${lastErrorJob.error || '未知错误'}`) : null,
+                    lastErrorJob ? h('div', { className: 'dpn-err' }, `上一次任务失败：${lastErrorJob.error || '未知错误'}`) : null,
                     selectedMissing
-                      ? h('div', { className: 'pn-loading' }, h('span', { className: 'pn-spinner' }), '正在读取这一集…')
+                      ? h('div', { className: 'dpn-loading' }, h('span', { className: 'dpn-spinner' }), '正在读取这一集…')
                       : currentTab === 'transcript'
                         ? h(
                             React.Fragment,
                             null,
                             h(
                               'div',
-                              { className: 'pn-toolbar' },
+                              { className: 'dpn-toolbar' },
                               h('span', { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11 } }, '带时间戳的逐字稿'),
-                              h('span', { className: 'pn-spacer' }),
+                              h('span', { className: 'dpn-spacer' }),
                               h(
                                 'button',
-                                { type: 'button', className: 'pn-btn pn-btn-sm', onClick: () => copy(detail.transcript, '逐字稿') },
+                                { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => copy(detail.transcript, '逐字稿') },
                                 h(Icon, { name: 'copy', size: 12 }),
                                 '复制全文',
                               ),
                             ),
-                            h('pre', { className: 'pn-transcript' }, detail.transcript),
+                            h('pre', { className: 'dpn-transcript' }, detail.transcript),
                           )
                         : currentTab === 'notes'
                           ? editingNotes
@@ -3475,31 +3475,31 @@ window.__ModuleLoader__.load({
                                 null,
                                 h(
                                   'div',
-                                  { className: 'pn-toolbar' },
+                                  { className: 'dpn-toolbar' },
                                   h(
                                     'span',
                                     { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11 } },
                                     highlightCount > 0 ? `专家访谈笔记 · ${highlightCount} 处高亮` : '按问题组织的专家访谈笔记',
                                   ),
-                                  h('span', { className: 'pn-spacer' }),
+                                  h('span', { className: 'dpn-spacer' }),
                                   h(
                                     'button',
                                     {
                                       type: 'button',
-                                      className: `pn-btn pn-btn-sm${onlyHighlights ? ' pn-btn-on' : ''}`,
+                                      className: `dpn-btn dpn-btn-sm${onlyHighlights ? ' dpn-btn-on' : ''}`,
                                       onClick: () => setOnlyHighlights((value) => !value),
                                     },
                                     '只看高亮',
                                   ),
                                   h(
                                     'button',
-                                    { type: 'button', className: 'pn-btn pn-btn-sm', onClick: startEditNotes },
+                                    { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: startEditNotes },
                                     h(Icon, { name: 'edit', size: 12 }),
                                     '编辑',
                                   ),
                                   h(
                                     'button',
-                                    { type: 'button', className: 'pn-btn pn-btn-sm', onClick: () => copy(detail.notes, '笔记') },
+                                    { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => copy(detail.notes, '笔记') },
                                     h(Icon, { name: 'copy', size: 12 }),
                                     '复制全文',
                                   ),
@@ -3507,25 +3507,25 @@ window.__ModuleLoader__.load({
                                 onlyHighlights
                                   ? h(
                                       'div',
-                                      { className: 'pn-md' },
+                                      { className: 'dpn-md' },
                                       h(
                                         'div',
-                                        { className: 'pn-hl-list' },
+                                        { className: 'dpn-hl-list' },
                                         (highlightSpans(detail.notes) || []).map((span, index) =>
                                           h(
                                             'div',
-                                            { key: `${index}-${span.inner.slice(0, 12)}`, className: 'pn-hl-item' },
-                                            h('span', { className: 'pn-hl-index' }, String(index + 1)),
+                                            { key: `${index}-${span.inner.slice(0, 12)}`, className: 'dpn-hl-item' },
+                                            h('span', { className: 'dpn-hl-index' }, String(index + 1)),
                                             h(
                                               'span',
-                                              { className: 'pn-hl-text' },
+                                              { className: 'dpn-hl-text' },
                                               span.inner.replace(/\s+/g, ' ').trim(),
                                             ),
                                             h(
                                               'button',
                                               {
                                                 type: 'button',
-                                                className: 'pn-hl-remove',
+                                                className: 'dpn-hl-remove',
                                                 title: '撤销这处高亮',
                                                 'aria-label': '撤销这处高亮',
                                                 disabled: savingNotes,
@@ -3537,11 +3537,11 @@ window.__ModuleLoader__.load({
                                         ),
                                       ),
                                     )
-                                  : h('div', { className: 'pn-md', dangerouslySetInnerHTML: { __html: renderMarkdown(detail.notes) } }),
+                                  : h('div', { className: 'dpn-md', dangerouslySetInnerHTML: { __html: renderMarkdown(detail.notes) } }),
                                 hlSelection
                                   ? h(
                                       'div',
-                                      { className: 'pn-hlbar', style: { top: hlSelection.top, left: hlSelection.left } },
+                                      { className: 'dpn-hlbar', style: { top: hlSelection.top, left: hlSelection.left } },
                                       h(
                                         'button',
                                         { type: 'button', onClick: highlightSelection, title: hlSelection.undo ? '撤销这处高亮' : '高亮选中文字' },
@@ -3560,25 +3560,25 @@ window.__ModuleLoader__.load({
                                     null,
                                     h(
                                       'div',
-                                      { className: 'pn-toolbar' },
+                                      { className: 'dpn-toolbar' },
                                       h(
                                         'span',
                                         { style: { color: 'var(--dsw-alias-label-secondary)', fontSize: 11 } },
                                         `节目简介 · ${introText.length} 字`,
                                       ),
-                                      h('span', { className: 'pn-spacer' }),
+                                      h('span', { className: 'dpn-spacer' }),
                                       h(
                                         'button',
                                         {
                                           type: 'button',
-                                          className: 'pn-btn pn-btn-sm',
+                                          className: 'dpn-btn dpn-btn-sm',
                                           onClick: () => copy(introText, '简介'),
                                         },
                                         h(Icon, { name: 'copy', size: 12 }),
                                         '复制全文',
                                       ),
                                     ),
-                                    h('p', { className: 'pn-desc' }, introText),
+                                    h('p', { className: 'dpn-desc' }, introText),
                                   )
                                 : detailLoading
                                   ? h(Empty, { icon: 'file', title: '正在加载简介…' })
@@ -3586,8 +3586,8 @@ window.__ModuleLoader__.load({
                               !hasTranscript
                                 ? h(
                                     'div',
-                                    { className: 'pn-cta', style: { marginTop: 16 } },
-                                    h('div', { className: 'pn-cta-icon' }, h(Icon, { name: 'mic', size: 18 })),
+                                    { className: 'dpn-cta', style: { marginTop: 16 } },
+                                    h('div', { className: 'dpn-cta-icon' }, h(Icon, { name: 'mic', size: 18 })),
                                     h('b', null, '先拿到逐字稿'),
                                     h(
                                       'p',
@@ -3598,7 +3598,7 @@ window.__ModuleLoader__.load({
                                       'button',
                                       {
                                         type: 'button',
-                                        className: 'pn-btn pn-btn-primary',
+                                        className: 'dpn-btn dpn-btn-primary',
                                         disabled: Boolean(activeJob),
                                         onClick: () => start('transcribe'),
                                       },
@@ -3609,8 +3609,8 @@ window.__ModuleLoader__.load({
                                 : !hasNotes
                                   ? h(
                                       'div',
-                                      { className: 'pn-cta', style: { marginTop: 16 } },
-                                      h('div', { className: 'pn-cta-icon' }, h(Icon, { name: 'sparkles', size: 18 })),
+                                      { className: 'dpn-cta', style: { marginTop: 16 } },
+                                      h('div', { className: 'dpn-cta-icon' }, h(Icon, { name: 'sparkles', size: 18 })),
                                       h('b', null, '转成专家访谈笔记'),
                                       h(
                                         'p',
@@ -3621,7 +3621,7 @@ window.__ModuleLoader__.load({
                                         'button',
                                         {
                                           type: 'button',
-                                          className: 'pn-btn pn-btn-primary',
+                                          className: 'dpn-btn dpn-btn-primary',
                                           disabled: Boolean(activeJob),
                                           onClick: () => start('notes'),
                                         },
@@ -3635,7 +3635,7 @@ window.__ModuleLoader__.load({
                 )
               : h(
                   'div',
-                  { className: 'pn-detail-body', style: { display: 'grid', placeItems: 'center' } },
+                  { className: 'dpn-detail-body', style: { display: 'grid', placeItems: 'center' } },
                   h(Empty, {
                     icon: 'mic',
                     title: activeFeed ? '选择一期节目' : '还没有播客',
@@ -3686,7 +3686,7 @@ window.__ModuleLoader__.load({
         toast
           ? h(
               'div',
-              { className: `pn-toast pn-toast-${toast.kind}`, role: 'status' },
+              { className: `dpn-toast dpn-toast-${toast.kind}`, role: 'status' },
               h(Icon, { name: toast.kind === 'error' ? 'alert' : toast.kind === 'ok' ? 'check' : 'clock', size: 14 }),
               h('span', null, toast.text),
             )
