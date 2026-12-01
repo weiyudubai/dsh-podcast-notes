@@ -1595,23 +1595,9 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'dpn-feed-help' },
-                '不知道 RSS 地址？去 ',
-                h(
-                  'a',
-                  {
-                    href: 'https://getpodcast.xyz/',
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    onClick: (event) => {
-                      event.preventDefault();
-                      openExternalUrl('https://getpodcast.xyz/');
-                    },
-                  },
-                  'getpodcast.xyz',
-                ),
-                ' 找现成的常见播客 RSS；里面也有 iPhone 快捷指令，可以把小宇宙、Apple Podcasts 等链接转成 RSS。',
+                '最近小宇宙收紧了官方 RSS，很多老链接失效了。不知道 RSS 地址？把任意一集播客的分享链接发给 AI 助手（比如 DeepSeek、豆包），说一句「帮我查这档播客的 RSS 或 RSSHub 链接」，把返回的链接贴进来就行。',
               ),
-              h('small', null, '先读取 RSS，确认节目和分类后再添加。支持小宇宙、XYZ 等标准 RSS 2.0。'),
+              h('small', null, '先读取 RSS，确认节目和分类后再添加。支持标准 RSS 2.0 和 RSSHub 链接。'),
             ),
             probe
               ? h(
