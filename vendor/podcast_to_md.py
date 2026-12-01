@@ -9,8 +9,13 @@
 
 默认只产出 markdown 文件,音频不落地。--keep-audio 才把原始音频存到 audio/。
 
-时间戳:[mm:ss],句级,连续递增。底层用 Paraformer-zh + fsmn-vad 拿 token 级
-时间戳,按标点切句后,取每句首 token 的 start 和末 token 的 end。
+时间戳:[mm:ss],句级,连续递增。底层用 Paraformer-zh + fsmn-vad + ct-punc(标点)
++ cam++(说话人分离)。FunASR 直接返回句子级结果(自带标点、句级时间戳、说话人
+编号),不再自己按字符启发式切句;逐字稿按说话人分段,标 [说话人1]/[说话人2]…。
+若模型没返回句子信息(老模型/异常),回退到字符级时间戳 + 启发式切句(无说话人标签)。
+
+说话人编号由 cam++ 按首次出现顺序给出(0→说话人1, 1→说话人2…),只区分"不同的
+声音",不对应具体姓名;某集里编号对应谁需听一遍人工对号。
 
 设备自动探测 MPS (Apple Silicon) / CUDA / CPU。
 """
@@ -273,19 +278,23 @@ def detect_device() -> str:
 
 
 def load_model(device: str):
-    """加载 Paraformer-zh + fsmn-vad。首次运行会下载模型(~300MB)。"""
+    """加载 Paraformer-zh + fsmn-vad + ct-punc(标点) + cam++(说话人分离)。
+    首次运行会下载模型(约 +500MB:标点 + 声纹聚类模型)。"""
     try:
         from funasr import AutoModel
     except ImportError as exc:
         raise SystemExit(
             "FunASR 导入失败,通常是没装 torch。请先运行:pip install -r requirements.txt"
         ) from exc
-    print(f"[模型] 加载 Paraformer-zh + fsmn-vad,设备 {device}...")
+    print(f"[模型] 加载 Paraformer-zh + fsmn-vad + ct-punc + cam++,设备 {device}...")
     return AutoModel(
         model="paraformer-zh",
         vad_model="fsmn-vad",
         vad_kwargs={"max_single_segment_time": 30000},
+        punc_model="ct-punc",
+        spk_model="cam++",
         device=device,
+        disable_update=True,
     )
 
 
@@ -311,15 +320,8 @@ def download_audio(audio_url: str) -> tuple[bytes, str]:
     return bytes(buf), suffix
 
 
-def transcribe_bytes(model, audio_bytes: bytes, suffix: str) -> list[dict]:
-    """bytes → Paraformer → 字符级时间戳 [{start, end, char}](毫秒)。
-
-    Paraformer 返回:
-      text:带空格的逐字字符串,例 "未 来 AI ..."
-      timestamp:[[start_ms, end_ms], ...],长度等于 token 数
-      token ≈ 1 个中文字 或 1 个英文子词(用空格分隔)
-    我们展开成字符级时间戳(token 内字符均匀分配时长),方便按标点切句。
-    """
+def _run_model(model, audio_bytes: bytes, suffix: str) -> dict:
+    """把音频 bytes 写临时文件送进 FunASR,返回首条结果 dict。"""
     # funasr 的 generate 需要文件路径,写临时文件
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(audio_bytes)
@@ -328,8 +330,45 @@ def transcribe_bytes(model, audio_bytes: bytes, suffix: str) -> list[dict]:
         result = model.generate(input=tmp_path, use_itn=True, batch_size_s=60)
     finally:
         os.unlink(tmp_path)
+    return result[0] if isinstance(result, list) else result
 
-    item = result[0] if isinstance(result, list) else result
+
+def transcribe_sentences(model, audio_bytes: bytes, suffix: str) -> list[dict]:
+    """bytes → FunASR句子级结果 → [{start, end, text, spk}](秒)。
+
+    加载 ct-punc + cam++ 后,FunASR 在 item['sentence_info'] 里给出句子级结果:
+      [{text, start(ms), end(ms), timestamp, spk}, ...]
+      text 自带标点,spk 是说话人编号(0,1,...)按首次出现顺序。
+    直接采用,保留说话人编号。
+    若模型没给 sentence_info(老模型/加载异常),回退到字符级切句,spk 记 None。
+    """
+    item = _run_model(model, audio_bytes, suffix)
+    info = item.get("sentence_info") or []
+    if info:
+        sentences = []
+        for s in info:
+            text = re.sub(r"\s+", "", str(s.get("text", ""))).strip()
+            if not text:
+                continue
+            sentences.append({
+                "start": float(s.get("start", 0)) / 1000.0,
+                "end": float(s.get("end", 0)) / 1000.0,
+                "text": text,
+                "spk": s.get("spk"),
+            })
+        if sentences:
+            return sentences
+
+    # fallback: 没有句子级结果 → 字符级时间戳 + 启发式切句(无说话人)
+    fallback = chars_to_sentences(transcribe_bytes_from_item(item))
+    for s in fallback:
+        s["spk"] = None
+    return fallback
+
+
+def transcribe_bytes_from_item(item: dict) -> list[dict]:
+    """从 FunASR 结果 dict 展开字符级时间戳 [{start, end, char}](毫秒)。
+    仅作 fallback,供 chars_to_sentences 切句。"""
     raw_text = str(item.get("text", ""))
     timestamp = item.get("timestamp", [])
     tokens = raw_text.split()  # Paraformer 用空格分隔 token
@@ -455,7 +494,16 @@ def write_markdown(
         text = str(s.get("text", "")).strip()
         if not text:
             continue
-        lines.append(f"{format_timestamp(s['start'])} {text}")
+        spk = s.get("spk")
+        # 说话人编号 0→说话人1, 1→说话人2…;无说话人信息(fallback)则不加标签
+        if spk is None:
+            speaker_prefix = ""
+        else:
+            try:
+                speaker_prefix = f"[说话人{int(spk) + 1}] "
+            except (TypeError, ValueError):
+                speaker_prefix = "[说话人?] "
+        lines.append(f"{format_timestamp(s['start'])} {speaker_prefix}{text}")
         lines.append("")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
@@ -493,12 +541,14 @@ def process_one(
     print(f"[3/4] 转写 ({DEVICE_RTF_NOTE.get(_current_device, _current_device)}) → 预计 {fmt_eta(transcribe_eta)} ...")
     import time as _t
     t0 = _t.time()
-    chars = transcribe_bytes(model, audio_bytes, suffix)
+    sentences = transcribe_sentences(model, audio_bytes, suffix)
     t_transcribe = _t.time() - t0
-    print(f"[3/4] 转写完成:实际 {fmt_eta(int(t_transcribe))}({len(chars)} 字)")
+    total_chars = sum(len(s["text"]) for s in sentences)
+    spk_count = len({s["spk"] for s in sentences if s.get("spk") is not None})
+    spk_note = f" / {spk_count} 位说话人" if spk_count else ""
+    print(f"[3/4] 转写完成:实际 {fmt_eta(int(t_transcribe))}({total_chars} 字{spk_note})")
 
-    print(f"[4/4] 切句 + 写文件 ...")
-    sentences = chars_to_sentences(chars)
+    print(f"[4/4] 写文件 ...")
     write_markdown(md_path, title, episode_url, audio_url, published, sentences)
     print(f"[4/4] 完成:{len(sentences)} 句 → {md_path}")
 
