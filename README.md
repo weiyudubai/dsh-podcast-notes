@@ -47,18 +47,14 @@ dsh plugin --profile desktop add ./dsh-podcast-notes
 
 RSS 是播客的「更新订阅地址」，给软件读的，不是给人看的主页。它通常长这样：
 
-- `https://feed.xyzfm.space/xxxx`
+- `https://rsshub.rssforever.com/xiaoyuzhou/podcast/节目ID`
 - `https://example.com/podcast.xml`
 
 在浏览器里打开可能是一堆代码，这是正常的，复制地址就行。
 
-找地址：
+找地址：把任意一集播客的分享链接发给 AI 助手，说一句「帮我查这档播客的 RSS 或 RSSHub 链接」，把返回的链接贴进来就行。大部分播客官网或节目页也会给出 RSS 图标。
 
-- **[getpodcast.xyz](https://getpodcast.xyz/)**：常见中文播客的现成 RSS；也有 iPhone 快捷指令，可把小宇宙、Apple Podcasts 等链接转成 RSS。
-- **小宇宙 App**：节目页右上角分享 → 更多 →「获取播客 RSS 订阅」，按提示留邮箱。
-- 大部分播客官网或节目页也会给出 RSS 图标。
-
-插件支持任何标准 RSS。Podwise 这类需要代理的地址，插件会自动读取 macOS 系统代理。
+插件支持任何标准 RSS 和 RSSHub 链接。Podwise 这类需要代理的地址，插件会自动读取 macOS 系统代理。
 
 ## 文件与设置
 
