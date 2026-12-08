@@ -62,5 +62,23 @@ class BatchAndExportWiringTest(unittest.TestCase):
         self.assertIn("speakerDiarization", self.text)
 
 
+class DetailActionsTest(unittest.TestCase):
+    """单期详情页：导出入口 + 图标按钮的悬停说明。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = CLIENT.read_text(encoding="utf-8")
+
+    def test_detail_export_button_present(self):
+        self.assertIn("'data-tip': '导出这一期（专家访谈稿或逐字稿）'", self.text)
+        self.assertIn("openExportDialog([", self.text)
+
+    def test_icon_tooltips_present(self):
+        self.assertIn("'data-tip': '打开逐字稿文件（Finder 定位）'", self.text)
+        self.assertIn("'data-tip': '打开专家访谈稿文件（Finder 定位）'", self.text)
+        self.assertIn("'data-tip': '删除这一期的逐字稿（专家访谈稿不动）'", self.text)
+        self.assertIn(".dpn-tip::after", self.text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

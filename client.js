@@ -50,6 +50,10 @@ window.__ModuleLoader__.load({
 .dpn-btn-ghost{background:transparent;border-color:transparent;color:var(--dsw-alias-label-secondary);padding:0 8px}
 .dpn-btn-ghost:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 .dpn-btn-icon{width:30px;padding:0}
+.dpn-tip{position:relative}
+.dpn-tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#3a3532;color:#fff;font-size:11px;line-height:1.35;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s ease;z-index:40;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.dpn-tip:hover::after,.dpn-tip:focus-visible::after{opacity:1}
+.dpn-tip-right::after{left:auto;right:0;transform:none}
 .dpn-btn-sm{height:26px;font-size:11px;padding:0 9px;border-radius:7px}
 .dpn-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(286px,338px) 7px minmax(0,1fr)}
 .dpn-side{min-width:0;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--dsw-alias-border-l2);background:color-mix(in srgb,var(--dsw-alias-bg-layer-2) 38%,var(--dsw-alias-bg-layer-1))}
@@ -3369,12 +3373,12 @@ window.__ModuleLoader__.load({
             ),
             h(
               'button',
-              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: () => setAddOpen(true), title: '添加播客 RSS' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setAddOpen(true), title: '添加播客 RSS', 'data-tip': '添加播客 RSS' },
               h(Icon, { name: 'plus', size: 16 }),
             ),
             h(
               'button',
-              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: () => setSettingsOpen(true), title: '设置' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setSettingsOpen(true), title: '设置', 'data-tip': '设置（导出目录、说话人识别等）' },
               h(Icon, { name: 'settings', size: 16 }),
             ),
           ),
@@ -3828,8 +3832,9 @@ window.__ModuleLoader__.load({
                             'button',
                             {
                               type: 'button',
-                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
+                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
                               title: '打开逐字稿文件',
+                              'data-tip': '打开逐字稿文件（Finder 定位）',
                               onClick: () => reveal(selectedEpisode.transcriptPath),
                             },
                             h(Icon, { name: 'folder', size: 15 }),
@@ -3840,19 +3845,37 @@ window.__ModuleLoader__.load({
                             'button',
                             {
                               type: 'button',
-                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
+                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
                               title: '打开笔记文件',
+                              'data-tip': '打开专家访谈稿文件（Finder 定位）',
                               onClick: () => reveal(selectedEpisode.notesPath),
                             },
                             h(Icon, { name: 'book', size: 15 }),
+                          )
+                        : null,
+                      hasTranscript || hasNotes
+                        ? h(
+                            'button',
+                            {
+                              type: 'button',
+                              className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
+                              'data-tip': '导出这一期（专家访谈稿或逐字稿）',
+                              title: '导出这一期',
+                              onClick: () =>
+                                openExportDialog([
+                                  { feedId: selectedEpisode.feedId || activeFeed?.id, guid: selectedEpisode.guid },
+                                ]),
+                            },
+                            h(Icon, { name: 'file', size: 15 }),
                           )
                         : null,
                       h(
                         'button',
                         {
                           type: 'button',
-                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
+                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right',
                           title: selectedEpisode.starred ? '取消星标' : '标星',
+                          'data-tip': selectedEpisode.starred ? '取消星标' : '标星收藏',
                           style: selectedEpisode.starred ? { color: '#d99a1b' } : undefined,
                           onClick: () => toggleStar(selectedEpisode),
                         },
@@ -3862,8 +3885,9 @@ window.__ModuleLoader__.load({
                         'button',
                         {
                           type: 'button',
-                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon',
+                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right',
                           title: '删除逐字稿',
+                          'data-tip': '删除这一期的逐字稿（专家访谈稿不动）',
                           disabled: !hasTranscript,
                           onClick: () => removeArtifact('transcript'),
                         },
