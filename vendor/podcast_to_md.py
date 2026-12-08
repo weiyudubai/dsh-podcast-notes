@@ -9,9 +9,9 @@
 
 默认只产出 markdown 文件,音频不落地。--keep-audio 才把原始音频存到 audio/。
 
-时间戳:[mm:ss],句级,连续递增。底层用 Paraformer-zh + fsmn-vad + ct-punc(标点)
-+ cam++(说话人分离)。FunASR 直接返回句子级结果(自带标点、句级时间戳、说话人
-编号),不再自己按字符启发式切句;逐字稿按说话人分段,标 [说话人1]/[说话人2]…。
+时间戳:[mm:ss],句级,连续递增。底层用 Paraformer-zh + fsmn-vad + ct-punc(标点)。
+默认快速模式不加载 cam++,逐字稿不带说话人标签;设置里打开「转写时区分说话人」
+(或环境变量 PODCAST_NOTES_SPK=1)才加载 cam++,按首次出现顺序标 [说话人1]/[说话人2]…。
 若模型没返回句子信息(老模型/异常),回退到字符级时间戳 + 启发式切句(无说话人标签)。
 
 说话人编号由 cam++ 按首次出现顺序给出(0→说话人1, 1→说话人2…),只区分"不同的
@@ -277,25 +277,34 @@ def detect_device() -> str:
     return "cpu"
 
 
-def load_model(device: str):
-    """加载 Paraformer-zh + fsmn-vad + ct-punc(标点) + cam++(说话人分离)。
-    首次运行会下载模型(约 +500MB:标点 + 声纹聚类模型)。"""
+def speaker_diarization_enabled() -> bool:
+    """插件通过环境变量控制是否加载 cam++。默认关闭：只做转写+标点，快一倍。"""
+    return os.environ.get("PODCAST_NOTES_SPK", "0") == "1"
+
+
+def load_model(device: str, speaker: bool = True):
+    """加载 Paraformer-zh + fsmn-vad + ct-punc(标点)，可选 cam++(说话人分离)。
+    speaker=False 时跳过 cam++：逐字稿没有说话人标签，但转写更快。"""
     try:
         from funasr import AutoModel
     except ImportError as exc:
         raise SystemExit(
             "FunASR 导入失败,通常是没装 torch。请先运行:pip install -r requirements.txt"
         ) from exc
-    print(f"[模型] 加载 Paraformer-zh + fsmn-vad + ct-punc + cam++,设备 {device}...")
-    return AutoModel(
-        model="paraformer-zh",
-        vad_model="fsmn-vad",
-        vad_kwargs={"max_single_segment_time": 30000},
-        punc_model="ct-punc",
-        spk_model="cam++",
-        device=device,
-        disable_update=True,
-    )
+    kwargs = {
+        "model": "paraformer-zh",
+        "vad_model": "fsmn-vad",
+        "vad_kwargs": {"max_single_segment_time": 30000},
+        "punc_model": "ct-punc",
+        "device": device,
+        "disable_update": True,
+    }
+    if speaker:
+        kwargs["spk_model"] = "cam++"
+        print(f"[模型] 加载 Paraformer-zh + fsmn-vad + ct-punc + cam++(说话人分离),设备 {device}...")
+    else:
+        print(f"[模型] 加载 Paraformer-zh + fsmn-vad + ct-punc(快速模式,不区分说话人),设备 {device}...")
+    return AutoModel(**kwargs)
 
 
 # ============ 音频下载 + 转写 ============
@@ -633,7 +642,7 @@ def main() -> None:
     global _current_device
     _current_device = device
     print(f"[初始化] 设备:{device} | 输出:{out_root}")
-    model = load_model(device)
+    model = load_model(device, speaker=speaker_diarization_enabled())
 
     if kind == "rss":
         local = resolve_local_episode(url)

@@ -131,6 +131,21 @@ window.__ModuleLoader__.load({
 .dpn-tab-on{color:var(--dsw-alias-label-primary);font-weight:620}
 .dpn-tab-on:after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:2px;border-radius:2px;background:var(--dpn-accent)}
 .dpn-tab-count{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary);font-size:10px;margin-left:4px}
+.dpn-ep{position:relative}
+.dpn-ep-selectable{padding-left:36px;cursor:pointer}
+.dpn-ep-check{position:absolute;left:11px;top:15px;width:15px;height:15px;margin:0;accent-color:var(--dpn-accent);cursor:pointer}
+.dpn-ep-checked{outline:2px solid var(--dpn-accent);outline-offset:-2px;background:color-mix(in srgb,var(--dpn-accent) 7%,transparent)}
+.dpn-list-head-actions{display:flex;align-items:center;gap:6px}
+.dpn-selectbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 12px;margin-top:8px;border-top:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);backdrop-filter:blur(6px);border-radius:10px}
+.dpn-selectbar b{font-size:12px}
+.dpn-selectbar .dpn-grow{flex:1}
+.dpn-batch-list{display:flex;flex-direction:column;gap:2px;padding:6px 8px}
+.dpn-batch-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:12px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2)}
+.dpn-batch-item .dpn-batch-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpn-batch-status{font-size:11px;padding:1px 6px;border-radius:99px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary);white-space:nowrap}
+.dpn-batch-status[data-s="done"]{color:#2f8a4c;background:#2f8a4c1a}
+.dpn-batch-status[data-s="failed"]{color:#c0392b;background:#c0392b1a}
+.dpn-batch-status[data-s="running"]{color:var(--dpn-accent);background:color-mix(in srgb,var(--dpn-accent) 12%,transparent)}
 .dpn-detail-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 40px}
 .dpn-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .dpn-toolbar .dpn-spacer{flex:1}
@@ -860,18 +875,52 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function EpisodeRow({ episode, active, onSelect, onContextMenu, showFeed = false, dimRead = false }) {
+    function EpisodeRow({
+      episode,
+      active,
+      onSelect,
+      onContextMenu,
+      showFeed = false,
+      dimRead = false,
+      selectable = false,
+      checked = false,
+      onToggleSelect,
+    }) {
       const unread = !episode.viewedAt;
       const readInQueue = dimRead && Boolean(episode.viewedAt);
+      const activate = () => {
+        if (selectable) onToggleSelect?.();
+        else onSelect?.();
+      };
       return h(
-        'button',
+        'div',
         {
-          type: 'button',
-          className: `dpn-ep${active ? ' dpn-ep-on' : ''}${unread ? ' dpn-ep-unread' : ''}${readInQueue ? ' dpn-ep-read' : ''}${episode.starred ? ' dpn-ep-starred' : ''}`,
-          onClick: onSelect,
+          role: 'button',
+          tabIndex: 0,
+          className: `dpn-ep${active ? ' dpn-ep-on' : ''}${unread ? ' dpn-ep-unread' : ''}${readInQueue ? ' dpn-ep-read' : ''}${episode.starred ? ' dpn-ep-starred' : ''}${selectable ? ' dpn-ep-selectable' : ''}${checked ? ' dpn-ep-checked' : ''}`,
+          onClick: activate,
           onContextMenu,
+          onKeyDown: (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              activate();
+            }
+          },
           title: episode.starred ? '已标星' : undefined,
         },
+        selectable
+          ? h('input', {
+              type: 'checkbox',
+              className: 'dpn-ep-check',
+              checked,
+              'aria-label': '选择这一集',
+              onChange: () => {},
+              onClick: (event) => {
+                event.stopPropagation();
+                onToggleSelect?.();
+              },
+            })
+          : null,
         unread ? h('span', { className: 'dpn-unread-dot', 'aria-label': '未读' }) : null,
         episode.starred ? h('span', { className: 'dpn-star-badge', 'aria-label': '已标星' }, h(Icon, { name: 'star', size: 13 })) : null,
         h('div', { className: 'dpn-ep-title' }, episode.title || '未命名单集'),
@@ -1187,8 +1236,8 @@ window.__ModuleLoader__.load({
                 'div',
                 { className: 'dpn-env-desc' },
                 env?.ready
-                  ? `${env.source === 'configured' ? '使用已有的 Python 环境' : '使用插件准备的 Python 环境'}，可以直接获取逐字稿。`
-                  : '获取逐字稿需要在本机装一次语音识别环境（FunASR，本地离线，不消耗模型额度）。首次约 2GB、10–20 分钟；点下面的按钮，插件会自动下载并配置，不需要打开终端。',
+                  ? `${env.source === 'configured' ? '使用已有的 Python 环境' : '使用插件准备的 Python 环境'}，可以直接转写、生成专家访谈稿。`
+                  : '生成专家访谈稿需要在本机装一次语音识别环境（FunASR，本地离线，不消耗模型额度）。首次约 2GB、10–20 分钟；点下面的按钮，插件会自动下载并配置，不需要打开终端。',
               ),
               env?.ready && env.pythonPath
                 ? h('div', { className: 'dpn-env-path mono', title: env.pythonPath }, env.pythonPath)
@@ -1353,6 +1402,29 @@ window.__ModuleLoader__.load({
                 }),
               ),
             ),
+            h(
+              'div',
+              { className: 'dpn-field' },
+              h('label', null, '导出目录（可选）'),
+              h('input', {
+                className: 'dpn-input mono',
+                value: form.exportDir || '',
+                placeholder: '留空则用 ~/Downloads/播客笔记',
+                onChange: (event) => update('exportDir', event.target.value),
+                spellCheck: false,
+              }),
+              h('small', null, '批量导出时的默认目录；也可以在导出窗口里临时改。'),
+            ),
+            h(
+              'label',
+              { style: { display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, color: 'var(--dsw-alias-label-primary)', cursor: 'pointer' } },
+              h('input', {
+                type: 'checkbox',
+                checked: Boolean(form.speakerDiarization),
+                onChange: (event) => update('speakerDiarization', event.target.checked),
+              }),
+              h('span', null, '转写时区分说话人（逐字稿标「说话人1/2」，速度约慢一半）'),
+            ),
             warnings.length
               ? h('div', { className: 'dpn-err' }, warnings.map((warning) => h('div', { key: warning }, warning)))
               : null,
@@ -1493,6 +1565,127 @@ window.__ModuleLoader__.load({
             { className: 'dpn-modal-foot' },
             h('button', { type: 'button', className: 'dpn-btn', onClick: onClose }, '取消'),
             h('button', { type: 'button', className: 'dpn-btn dpn-btn-primary', disabled: saving, onClick: save }, saving ? '保存中…' : '保存分类'),
+          ),
+        ),
+      );
+    }
+
+    function ExportDialog({ targets, defaultDir, onClose, showToast }) {
+      const [kinds, setKinds] = useState(() => new Set(['notes']));
+      const [dir, setDir] = useState(() => {
+        try {
+          return localStorage.getItem('podcast-notes.exportDir') || defaultDir || '';
+        } catch {
+          return defaultDir || '';
+        }
+      });
+      const [busy, setBusy] = useState(false);
+      const toggleKind = (kind) =>
+        setKinds((previous) => {
+          const next = new Set(previous);
+          if (next.has(kind)) next.delete(kind);
+          else next.add(kind);
+          return next;
+        });
+      const submit = async (overwrite) => {
+        if (!kinds.size) {
+          showToast('至少选一种要导出的内容', 'info');
+          return;
+        }
+        setBusy(true);
+        try {
+          const result = await api('export', {
+            items: targets.map((item) => ({ feedId: item.feedId || '', guid: item.guid })),
+            kinds: [...kinds],
+            dir: dir.trim(),
+            overwrite: Boolean(overwrite),
+          });
+          if (!overwrite && result.conflicts?.length) {
+            const paths = result.conflicts.slice(0, 3).map((item) => item.path).join('\n');
+            const ok = window.confirm(`有 ${result.conflicts.length} 个同名文件，要覆盖吗？\n\n${paths}`);
+            if (ok) {
+              setBusy(false);
+              return submit(true);
+            }
+            showToast('已取消，没有覆盖同名文件', 'info');
+            return;
+          }
+          try {
+            localStorage.setItem('podcast-notes.exportDir', result.dir || dir);
+          } catch {
+            // ignore
+          }
+          showToast(`已导出 ${result.written?.length || 0} 个文件到 ${result.dir}`, 'ok');
+          onClose();
+        } catch (error) {
+          showToast(error.message, 'error');
+        } finally {
+          setBusy(false);
+        }
+      };
+      return h(
+        'div',
+        {
+          className: 'dpn-overlay',
+          onMouseDown: (event) => {
+            if (event.target === event.currentTarget) onClose();
+          },
+        },
+        h(
+          'div',
+          { className: 'dpn-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': '导出' },
+          h(
+            'div',
+            { className: 'dpn-modal-head' },
+            h(Icon, { name: 'file', size: 16 }),
+            h('b', null, `导出 ${targets.length} 期`),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon', onClick: onClose, title: '关闭' }, h(Icon, { name: 'close', size: 16 })),
+          ),
+          h(
+            'div',
+            { className: 'dpn-modal-body' },
+            h(
+              'div',
+              { className: 'dpn-field' },
+              h('label', null, '导出内容'),
+              h(
+                'div',
+                { style: { display: 'flex', gap: 14, paddingTop: 2 } },
+                h(
+                  'label',
+                  { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' } },
+                  h('input', { type: 'checkbox', checked: kinds.has('notes'), onChange: () => toggleKind('notes') }),
+                  '专家访谈稿',
+                ),
+                h(
+                  'label',
+                  { style: { display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, cursor: 'pointer' } },
+                  h('input', { type: 'checkbox', checked: kinds.has('transcript'), onChange: () => toggleKind('transcript') }),
+                  '逐字稿',
+                ),
+              ),
+              h('small', null, '默认只导出专家访谈稿。'),
+            ),
+            h(
+              'div',
+              { className: 'dpn-field' },
+              h('label', null, '导出目录'),
+              h('input', {
+                className: 'dpn-input mono',
+                value: dir,
+                placeholder: defaultDir || '留空则用默认目录',
+                onChange: (event) => setDir(event.target.value),
+                spellCheck: false,
+              }),
+              h('small', null, '填一个存在的文件夹绝对路径；留空则导出到 ~/Downloads/播客笔记。'),
+            ),
+            h('small', null, '文件名：日期_播客_标题.md；一篇一个文件；同名会先问你。'),
+          ),
+          h(
+            'div',
+            { className: 'dpn-modal-foot' },
+            h('button', { type: 'button', className: 'dpn-btn', onClick: onClose, disabled: busy }, '取消'),
+            h('button', { type: 'button', className: 'dpn-btn dpn-btn-primary', disabled: busy, onClick: () => submit(false) }, busy ? '导出中…' : '导出'),
           ),
         ),
       );
@@ -1780,7 +1973,7 @@ window.__ModuleLoader__.load({
       const [query, setQuery] = useState('');
       const [filter, setFilter] = useState('all');
       const [libraryView, setLibraryView] = useState(
-        ['all', 'unread', 'starred'].includes(savedUi.libraryView) ? savedUi.libraryView : 'all',
+        ['all', 'unread', 'starred', 'jobs'].includes(savedUi.libraryView) ? savedUi.libraryView : 'all',
       );
       const [libraryEpisodes, setLibraryEpisodes] = useState([]);
       const [unreadSnapshot, setUnreadSnapshot] = useState(null);
@@ -1794,6 +1987,19 @@ window.__ModuleLoader__.load({
       const [detailFeedId, setDetailFeedId] = useState(savedUi.detailFeedId || '');
       const [jobs, setJobs] = useState([]);
       const [busy, setBusy] = useState('');
+      const [selectMode, setSelectMode] = useState(false);
+      const [selectedKeys, setSelectedKeys] = useState(() => new Set());
+      const [batchJobs, setBatchJobs] = useState(() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('podcast-notes.batchJobs') || '[]');
+          return Array.isArray(saved) ? saved.slice(0, 10) : [];
+        } catch {
+          return [];
+        }
+      });
+      const [exportOpen, setExportOpen] = useState(false);
+      const [exportTargets, setExportTargets] = useState([]);
+      const cancelCurrentRef = useRef(false);
       const [refreshing, setRefreshing] = useState(false);
       const [toast, setToast] = useState(null);
       const [settingsOpen, setSettingsOpen] = useState(false);
@@ -2419,6 +2625,15 @@ window.__ModuleLoader__.load({
             ? episodesError
             : libraryError;
       const activeFeed = feeds.find((item) => item.id === detailFeedId) || feed;
+      const BATCH_LABELS = {
+        queued: '排队',
+        transcribing: '转写中',
+        noting: '生成笔记中',
+        done: '完成',
+        failed: '失败',
+        cancelled: '已取消',
+      };
+      const batchRunning = batchJobs.some((item) => ['queued', 'transcribing', 'noting'].includes(item.status));
 
       const selectedEpisode =
         displayEpisodes.find((episode) => episode.guid === selectedGuid) ||
@@ -2657,6 +2872,180 @@ window.__ModuleLoader__.load({
         } finally {
           setBusy('');
         }
+      };
+
+      // ---- 批量 / 一步出稿 / 导出 ----
+      const [nowTick, setNowTick] = useState(Date.now());
+      useEffect(() => {
+        const timer = setInterval(() => setNowTick(Date.now()), 1000);
+        return () => clearInterval(timer);
+      }, []);
+
+      useEffect(() => {
+        try {
+          localStorage.setItem('podcast-notes.batchJobs', JSON.stringify(batchJobs.slice(0, 10)));
+        } catch {
+          // ignore quota errors
+        }
+      }, [batchJobs]);
+
+      const currentJobIdRef = useRef('');
+
+      const episodeKey = (episode) => `${episode?.feedId || feedId}:${episode?.guid}`;
+
+      const setBatchStatus = (id, patch) =>
+        setBatchJobs((previous) =>
+          previous.map((item) => (item.id === id ? { ...item, ...patch, updatedAt: Date.now() } : item)),
+        );
+
+      const waitJob = async (jobId) => {
+        for (;;) {
+          let list = [];
+          try {
+            list = await api('jobs');
+          } catch {
+            // retry on next tick
+          }
+          const job = (Array.isArray(list) ? list : []).find((item) => item.id === jobId);
+          if (!job || job.status !== 'running') return job || null;
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+        }
+      };
+
+      const runJobPipeline = async (targetFeedId, guid, hasTranscript, onStage) => {
+        if (!hasTranscript) {
+          onStage?.('transcribing');
+          const job = await api('transcribe', { feedId: targetFeedId, guid });
+          currentJobIdRef.current = job.id;
+          setJobs((previous) => [job, ...previous.filter((item) => item.id !== job.id)]);
+          const done = await waitJob(job.id);
+          currentJobIdRef.current = '';
+          if (!done || done.status !== 'done') {
+            throw new Error(done?.status === 'cancelled' ? '已取消' : done?.error || '转写失败');
+          }
+        }
+        onStage?.('noting');
+        const notesJob = await api('notes', { feedId: targetFeedId, guid });
+        currentJobIdRef.current = notesJob.id;
+        setJobs((previous) => [notesJob, ...previous.filter((item) => item.id !== notesJob.id)]);
+        const notesDone = await waitJob(notesJob.id);
+        currentJobIdRef.current = '';
+        if (!notesDone || notesDone.status !== 'done') {
+          throw new Error(notesDone?.status === 'cancelled' ? '已取消' : notesDone?.error || '生成笔记失败');
+        }
+        return notesDone;
+      };
+
+      const cancelBatch = async () => {
+        cancelCurrentRef.current = true;
+        const jobId = currentJobIdRef.current;
+        if (!jobId) return;
+        try {
+          await api('cancel', { jobId });
+        } catch {
+          // ignore
+        }
+      };
+
+      const runBatch = async (targets) => {
+        const items = targets.slice(0, 5);
+        if (!items.length) return;
+        cancelCurrentRef.current = false;
+        const stamp = Date.now();
+        const records = items.map((item, index) => ({
+          id: `${stamp}-${index}-${item.guid}`,
+          feedId: item.feedId || activeFeedId,
+          guid: item.guid,
+          title: item.title || '未命名单集',
+          status: 'queued',
+          startedAt: 0,
+          finishedAt: 0,
+          error: '',
+          updatedAt: stamp,
+        }));
+        setBatchJobs((previous) => [...records, ...previous].slice(0, 10));
+        setSelectMode(false);
+        setSelectedKeys(new Set());
+        setLibraryView('jobs');
+        for (const record of records) {
+          if (cancelCurrentRef.current) {
+            setBatchStatus(record.id, { status: 'cancelled', finishedAt: Date.now() });
+            continue;
+          }
+          setBatchStatus(record.id, { status: 'transcribing', startedAt: Date.now() });
+          try {
+            const episode = items.find((item) => item.guid === record.guid);
+            await runJobPipeline(record.feedId, record.guid, episodeHasTranscript(episode), (stage) =>
+              setBatchStatus(record.id, { status: stage }),
+            );
+            setBatchStatus(record.id, { status: 'done', finishedAt: Date.now() });
+          } catch (error) {
+            const message = error?.message || String(error);
+            setBatchStatus(record.id, {
+              status: message === '已取消' ? 'cancelled' : 'failed',
+              error: message,
+              finishedAt: Date.now(),
+            });
+          }
+          cancelCurrentRef.current = false;
+        }
+        setEpisodeVersion((value) => value + 1);
+        setDetailVersion((value) => value + 1);
+        showToast('批量任务已跑完', 'ok');
+      };
+
+      const runOneClick = async () => {
+        const targetFeedId = selectedEpisode?.feedId || activeFeedId;
+        if (!targetFeedId || !selectedGuid) return;
+        const hasT = episodeHasTranscript(selectedEpisode);
+        if (!hasT && selectedEpisode && looksEnglishEpisode(selectedEpisode)) {
+          if (!window.confirm('这一期看起来是英文播客。目前转写只支持中文音频，英文会得到乱码。仍然要继续吗？')) return;
+        }
+        setBusy(hasT ? 'notes' : 'transcribe');
+        try {
+          await runJobPipeline(targetFeedId, selectedGuid, hasT, () => {});
+          showToast(hasT ? '专家访谈笔记已生成' : '逐字稿和专家访谈笔记已生成', 'ok');
+        } catch (error) {
+          if (error?.code === 'env-not-ready') {
+            setSettingsOpen(true);
+            showToast('先准备转写环境：设置里点「一键准备转写环境」', 'error');
+          } else {
+            showToast(error.message || '生成失败', 'error');
+          }
+        } finally {
+          setBusy('');
+          setDetailVersion((value) => value + 1);
+          setEpisodeVersion((value) => value + 1);
+        }
+      };
+
+      const selectedEpisodeList = () => {
+        const map = new Map(displayEpisodes.map((episode) => [episodeKey(episode), episode]));
+        return [...selectedKeys].map((key) => map.get(key)).filter(Boolean);
+      };
+
+      const openExportDialog = (targets) => {
+        if (!targets.length) {
+          showToast('先勾选要导出的单集', 'info');
+          return;
+        }
+        setExportTargets(targets);
+        setExportOpen(true);
+      };
+
+      const toggleSelectKey = (episode) => {
+        const key = episodeKey(episode);
+        setSelectedKeys((previous) => {
+          const next = new Set(previous);
+          if (next.has(key)) next.delete(key);
+          else next.add(key);
+          return next;
+        });
+      };
+
+      const selectAllVisible = () => {
+        const allKeys = displayEpisodes.map(episodeKey);
+        setSelectedKeys((previous) => (previous.size >= allKeys.length ? new Set() : new Set(allKeys)));
       };
 
       const cancelJob = async (job) => {
@@ -2921,6 +3310,7 @@ window.__ModuleLoader__.load({
                 ['all', '全部', stats.totalEpisodes || 0],
                 ['unread', '未读', stats.unreadCount || 0],
                 ['starred', '收藏', stats.starredCount || 0],
+                ['jobs', '进行中', batchJobs.filter((item) => ['queued', 'transcribing', 'noting'].includes(item.status)).length],
               ].map(([value, label, count]) =>
                 h(
                   'button',
@@ -3112,6 +3502,21 @@ window.__ModuleLoader__.load({
                     h('option', { value: 'notes' }, '有笔记'),
                   )
                 : null,
+              libraryView !== 'jobs'
+                ? h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: `dpn-btn dpn-btn-sm${selectMode ? ' dpn-btn-on' : ''}`,
+                      onClick: () => {
+                        setSelectMode((value) => !value);
+                        setSelectedKeys(new Set());
+                      },
+                      title: selectMode ? '退出多选' : '多选单集',
+                    },
+                    selectMode ? '退出多选' : '多选',
+                  )
+                : null,
             ),
             isSearch
               ? h(
@@ -3136,61 +3541,150 @@ window.__ModuleLoader__.load({
             h(
               'div',
               { className: 'dpn-episodes' },
-              displayLoading
-                ? h('div', { className: 'dpn-loading' }, h('span', { className: 'dpn-spinner' }), '正在读取节目…')
-                : displayError
-                  ? h(Empty, { icon: 'alert', title: '读取节目失败', text: displayError })
-                  : displayEpisodes.length
-                    ? displayEpisodes.map((episode) =>
-                        h(EpisodeRow, {
-                          key: `${episode.feedId || feedId}:${episode.guid}`,
-                          episode,
-                          active: episode.guid === selectedGuid,
-                          showFeed: libraryView !== 'all' || isSearch,
-                          dimRead: libraryView === 'unread' && !isSearch,
-                          onSelect: () => {
-                            pendingScrollRef.current = 0;
-                            restoredTabRef.current = '';
-                            setDetailFeedId(episode.feedId || feedId);
-                            setSelectedGuid(episode.guid);
-                            if (compact) setCompactDetail(true);
-                          },
-                          onContextMenu: (event) => openEpisodeMenu(event, episode),
-                        }),
-                      )
-                    : libraryView === 'unread'
-                      ? h(Empty, {
-                          icon: 'check',
-                          title: query ? '没有匹配的未读单集' : '未读已经清空',
-                          text: query ? '换个关键词试试。' : '所有播客都读完了，等下一次更新。',
+              libraryView === 'jobs'
+                ? h(
+                    'div',
+                    { className: 'dpn-batch-list' },
+                    h(
+                      'div',
+                      { className: 'dpn-list-head-actions', style: { padding: '4px 4px 8px' } },
+                      h('span', { className: 'dpn-grow', style: { fontSize: 12 } }, '最近 10 条任务'),
+                      batchRunning
+                        ? h('button', { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: cancelBatch }, '取消当前')
+                        : null,
+                      batchJobs.length
+                        ? h(
+                            'button',
+                            {
+                              type: 'button',
+                              className: 'dpn-btn dpn-btn-sm dpn-btn-ghost',
+                              onClick: () => setBatchJobs([]),
+                              title: '清空任务记录',
+                            },
+                            '清空',
+                          )
+                        : null,
+                    ),
+                    batchJobs.length
+                      ? batchJobs.map((item) => {
+                          const runningItem = ['transcribing', 'noting'].includes(item.status);
+                          const elapsed = item.startedAt
+                            ? Math.max(0, Math.floor(((item.finishedAt || nowTick) - item.startedAt) / 1000))
+                            : 0;
+                          return h(
+                            'div',
+                            { className: 'dpn-batch-item', key: item.id },
+                            h('span', { className: 'dpn-batch-title', title: item.title }, item.title),
+                            h(
+                              'span',
+                              { className: 'dpn-batch-status', 'data-s': runningItem ? 'running' : item.status },
+                              BATCH_LABELS[item.status] || item.status,
+                            ),
+                            item.startedAt
+                              ? h('span', { style: { color: 'var(--dsw-alias-label-tertiary)', fontSize: 11 } }, `${elapsed}s`)
+                              : null,
+                            item.error
+                              ? h('span', { title: item.error, style: { color: '#c0392b', fontSize: 11 } }, '详情')
+                              : null,
+                          );
                         })
-                      : libraryView === 'starred'
-                        ? h(Empty, {
-                            icon: 'star',
-                            title: query ? '没有匹配的收藏' : '还没有收藏',
-                            text: query ? '换个关键词试试。' : '在单集上右键，或点详情里的星标，收藏就会出现在这里。',
-                          })
-                        : h(Empty, {
-                            icon: feed ? 'rss' : 'mic',
-                            title: isSearch
-                              ? `没有找到匹配「${query.trim()}」的单集`
-                              : query || filter !== 'all'
-                                ? '没有匹配的单集'
-                                : '这个播客还没有节目',
-                            text:
-                              query || filter !== 'all'
-                                ? '换个关键词或筛选条件试试。'
-                                : '刷新一下，或者检查 RSS 是否可以访问。',
-                            children:
-                              !query && filter === 'all' && feed
-                                ? h(
-                                    'button',
-                                    { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => refreshAll(feed.id), disabled: refreshing },
-                                    '刷新这个播客',
-                                  )
-                                : null,
+                      : h(Empty, {
+                          icon: 'sparkles',
+                          title: '还没有批量任务',
+                          text: '在单集列表点「多选」，勾选几期后点「生成专家访谈稿」。',
+                        }),
+                  )
+                : displayLoading
+                  ? h('div', { className: 'dpn-loading' }, h('span', { className: 'dpn-spinner' }), '正在读取节目…')
+                  : displayError
+                    ? h(Empty, { icon: 'alert', title: '读取节目失败', text: displayError })
+                    : displayEpisodes.length
+                      ? displayEpisodes.map((episode) =>
+                          h(EpisodeRow, {
+                            key: `${episode.feedId || feedId}:${episode.guid}`,
+                            episode,
+                            active: episode.guid === selectedGuid,
+                            showFeed: libraryView !== 'all' || isSearch,
+                            dimRead: libraryView === 'unread' && !isSearch,
+                            selectable: selectMode,
+                            checked: selectedKeys.has(episodeKey(episode)),
+                            onToggleSelect: () => toggleSelectKey(episode),
+                            onSelect: () => {
+                              pendingScrollRef.current = 0;
+                              restoredTabRef.current = '';
+                              setDetailFeedId(episode.feedId || feedId);
+                              setSelectedGuid(episode.guid);
+                              if (compact) setCompactDetail(true);
+                            },
+                            onContextMenu: (event) => openEpisodeMenu(event, episode),
                           }),
+                        )
+                      : libraryView === 'unread'
+                        ? h(Empty, {
+                            icon: 'check',
+                            title: query ? '没有匹配的未读单集' : '未读已经清空',
+                            text: query ? '换个关键词试试。' : '所有播客都读完了，等下一次更新。',
+                          })
+                        : libraryView === 'starred'
+                          ? h(Empty, {
+                              icon: 'star',
+                              title: query ? '没有匹配的收藏' : '还没有收藏',
+                              text: query ? '换个关键词试试。' : '在单集上右键，或点详情里的星标，收藏就会出现在这里。',
+                            })
+                          : h(Empty, {
+                              icon: feed ? 'rss' : 'mic',
+                              title: isSearch
+                                ? `没有找到匹配「${query.trim()}」的单集`
+                                : query || filter !== 'all'
+                                  ? '没有匹配的单集'
+                                  : '这个播客还没有节目',
+                              text:
+                                query || filter !== 'all'
+                                  ? '换个关键词或筛选条件试试。'
+                                  : '刷新一下，或者检查 RSS 是否可以访问。',
+                              children:
+                                !query && filter === 'all' && feed
+                                  ? h(
+                                      'button',
+                                      { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: () => refreshAll(feed.id), disabled: refreshing },
+                                      '刷新这个播客',
+                                    )
+                                  : null,
+                            }),
             ),
+            selectMode
+              ? h(
+                  'div',
+                  { className: 'dpn-selectbar' },
+                  h(
+                    'button',
+                    { type: 'button', className: 'dpn-btn dpn-btn-sm dpn-btn-ghost', onClick: selectAllVisible },
+                    selectedKeys.size >= displayEpisodes.length && displayEpisodes.length ? '取消全选' : '全选',
+                  ),
+                  h('b', null, `已选 ${selectedKeys.size} 期`),
+                  h('span', { className: 'dpn-grow' }),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'dpn-btn dpn-btn-sm dpn-btn-primary',
+                      disabled: !selectedKeys.size || batchRunning,
+                      onClick: () => runBatch(selectedEpisodeList()),
+                    },
+                    '生成专家访谈稿',
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'dpn-btn dpn-btn-sm',
+                      disabled: !selectedKeys.size,
+                      onClick: () => openExportDialog(selectedEpisodeList()),
+                    },
+                    '导出',
+                  ),
+                )
+              : null,
           ),
           !compact ? h('div', {
             className: 'dpn-side-resizer',
@@ -3288,45 +3782,37 @@ window.__ModuleLoader__.load({
                     h(
                       'div',
                       { className: 'dpn-detail-actions' },
-                      !hasTranscript
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'dpn-btn dpn-btn-primary',
+                          disabled: Boolean(activeJob) || busy === 'transcribe' || busy === 'notes',
+                          onClick: runOneClick,
+                        },
+                        h(Icon, { name: 'sparkles', size: 14 }),
+                        busy === 'transcribe' || activeJob?.type === 'transcript'
+                          ? '转写中…'
+                          : busy === 'notes' || activeJob?.type === 'notes'
+                            ? '生成中…'
+                            : hasNotes
+                              ? '重新生成专家访谈稿'
+                              : '生成专家访谈稿',
+                      ),
+                      hasTranscript
                         ? h(
                             'button',
                             {
                               type: 'button',
-                              className: 'dpn-btn dpn-btn-primary',
-                              disabled: Boolean(activeJob) || busy === 'transcribe',
+                              className: 'dpn-btn',
+                              disabled: Boolean(activeJob),
                               onClick: () => start('transcribe'),
+                              title: '重新转写这一集',
                             },
-                            h(Icon, { name: 'file', size: 14 }),
-                            activeJob?.type === 'transcript' ? '转写中…' : '获取逐字稿',
+                            h(Icon, { name: 'refresh', size: 13 }),
+                            '重新转写',
                           )
-                        : h(
-                            React.Fragment,
-                            null,
-                            h(
-                              'button',
-                              {
-                                type: 'button',
-                                className: 'dpn-btn dpn-btn-primary',
-                                disabled: Boolean(activeJob) || busy === 'notes',
-                                onClick: () => start('notes'),
-                              },
-                              h(Icon, { name: 'sparkles', size: 14 }),
-                              activeJob?.type === 'notes' ? '生成中…' : hasNotes ? '重新生成笔记' : '生成专家访谈笔记',
-                            ),
-                            h(
-                              'button',
-                              {
-                                type: 'button',
-                                className: 'dpn-btn',
-                                disabled: Boolean(activeJob),
-                                onClick: () => start('transcribe'),
-                                title: '重新转写这一集',
-                              },
-                              h(Icon, { name: 'refresh', size: 13 }),
-                              '重新转写',
-                            ),
-                          ),
+                        : null,
                       !hasTranscript
                         ? h('span', { className: 'dpn-lang-hint' }, h('b', null, '仅支持中文'), '音频')
                         : null,
@@ -3568,7 +4054,7 @@ window.__ModuleLoader__.load({
                                   )
                                 : detailLoading
                                   ? h(Empty, { icon: 'file', title: '正在加载简介…' })
-                                  : h(Empty, { icon: 'file', title: '这一集没有简介', text: '可以直接获取逐字稿。' }),
+                                  : h(Empty, { icon: 'file', title: '这一集没有简介', text: '可以直接生成专家访谈稿。' }),
                               !hasTranscript
                                 ? h(
                                     'div',
@@ -3585,11 +4071,15 @@ window.__ModuleLoader__.load({
                                       {
                                         type: 'button',
                                         className: 'dpn-btn dpn-btn-primary',
-                                        disabled: Boolean(activeJob),
-                                        onClick: () => start('transcribe'),
+                                        disabled: Boolean(activeJob) || busy === 'transcribe' || busy === 'notes',
+                                        onClick: runOneClick,
                                       },
-                                      h(Icon, { name: 'file', size: 14 }),
-                                      activeJob?.type === 'transcript' ? '转写中…' : '获取逐字稿',
+                                      h(Icon, { name: 'sparkles', size: 14 }),
+                                      busy === 'transcribe' || activeJob?.type === 'transcript'
+                                        ? '转写中…'
+                                        : busy === 'notes' || activeJob?.type === 'notes'
+                                          ? '生成中…'
+                                          : '生成专家访谈稿',
                                     ),
                                   )
                                 : !hasNotes
@@ -3608,11 +4098,11 @@ window.__ModuleLoader__.load({
                                         {
                                           type: 'button',
                                           className: 'dpn-btn dpn-btn-primary',
-                                          disabled: Boolean(activeJob),
-                                          onClick: () => start('notes'),
+                                          disabled: Boolean(activeJob) || busy === 'notes',
+                                          onClick: runOneClick,
                                         },
                                         h(Icon, { name: 'sparkles', size: 14 }),
-                                        activeJob?.type === 'notes' ? '生成中…' : '生成专家访谈笔记',
+                                        busy === 'notes' || activeJob?.type === 'notes' ? '生成中…' : '生成专家访谈稿',
                                       ),
                                     )
                                   : null,
@@ -3625,7 +4115,7 @@ window.__ModuleLoader__.load({
                   h(Empty, {
                     icon: 'mic',
                     title: activeFeed ? '选择一期节目' : '还没有播客',
-                    text: activeFeed ? '从左边挑一集，获取逐字稿或专家访谈笔记。' : '添加一个 RSS，或者刷新默认订阅。',
+                    text: activeFeed ? '从左边挑一集，生成专家访谈稿。' : '添加一个 RSS，或者刷新默认订阅。',
                   }),
                 ),
           ),
@@ -3665,6 +4155,14 @@ window.__ModuleLoader__.load({
                 reload();
                 setEpisodeVersion((value) => value + 1);
               },
+              showToast,
+            })
+          : null,
+        exportOpen
+          ? h(ExportDialog, {
+              targets: exportTargets,
+              defaultDir: state?.settings?.exportDir || '',
+              onClose: () => setExportOpen(false),
               showToast,
             })
           : null,

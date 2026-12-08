@@ -32,5 +32,35 @@ class AddFeedHelpCopyTest(unittest.TestCase):
         self.assertIn("支持标准 RSS 2.0 和 RSSHub 链接", self.text)
 
 
+class BatchAndExportWiringTest(unittest.TestCase):
+    """批量转写/出稿与导出是界面新功能，静态检查关键接线，防止被回退掉。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = CLIENT.read_text(encoding="utf-8")
+
+    def test_batch_selection_present(self):
+        self.assertIn("selectMode", self.text)
+        self.assertIn("selectedKeys", self.text)
+        self.assertIn("runBatch", self.text)
+        self.assertIn("已选", self.text)
+
+    def test_one_click_notes_present(self):
+        self.assertIn("runOneClick", self.text)
+        self.assertNotIn("'获取逐字稿'", self.text)
+
+    def test_jobs_tab_present(self):
+        self.assertIn("'进行中'", self.text)
+        self.assertIn("batchJobs", self.text)
+
+    def test_export_dialog_present(self):
+        self.assertIn("function ExportDialog", self.text)
+        self.assertIn("api('export'", self.text)
+        self.assertIn("专家访谈稿", self.text)
+
+    def test_speaker_diarization_setting_present(self):
+        self.assertIn("speakerDiarization", self.text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -14,6 +14,7 @@ import {
 import { runTranscription, composeNotesPrompt, readText, transcriptBody } from './lib/transcribe.js';
 import { resolveRoute, generateNotes, writeNotesFile, loadTranscript } from './lib/notes.js';
 import { getEnvStatus, prepareEnvironment } from './lib/env.js';
+import { EXPORT_KINDS, resolveExportDir, exportFileName, copyExport } from './lib/export.js';
 
 const ROUTE_PREFIX = '/podcast-notes/api';
 const MAX_BODY = 1024 * 1024;
@@ -619,6 +620,7 @@ function buildApi(runtime) {
             cwd: runtime.config.dataDir,
             signal: controller.signal,
             onLog: (text) => appendJobLog(job, text),
+            diarization: Boolean(runtime.config.speakerDiarization),
           });
           const text = readText(result.path, 4 * 1024 * 1024);
           const body = transcriptBody(text).replace(/\s+/g, '');
@@ -817,6 +819,57 @@ function buildApi(runtime) {
         notesEdited: true,
       });
       return { path: written.path, chars: written.chars };
+    },
+
+    async export(payload) {
+      const kinds = Array.isArray(payload.kinds)
+        ? [...new Set(payload.kinds.map((item) => String(item)))].filter((item) => EXPORT_KINDS.includes(item))
+        : ['notes'];
+      if (!kinds.length) throw new ApiError('至少选一种要导出的内容', 400, 'empty-kinds');
+      const items = Array.isArray(payload.items) ? payload.items : [];
+      if (!items.length) throw new ApiError('没有要导出的内容', 400, 'empty-export');
+      if (items.length > 200) throw new ApiError('一次最多导出 200 期', 400, 'too-many');
+      let dir;
+      try {
+        dir = resolveExportDir(payload.dir || runtime.config.exportDir);
+      } catch (error) {
+        throw new ApiError(error.message, 400, 'bad-dir');
+      }
+      const withKindSuffix = kinds.length > 1;
+      const plans = [];
+      const missing = [];
+      for (const item of items) {
+        const feed = requireFeed(runtime, item.feedId);
+        const episode = requireEpisode(runtime, feed.id, item.guid);
+        for (const kind of kinds) {
+          const source = kind === 'notes' ? episode.notesPath : episode.transcriptPath;
+          if (!source || !fs.existsSync(source)) {
+            missing.push({ feedId: feed.id, guid: episode.guid, kind });
+            continue;
+          }
+          plans.push({
+            feedId: feed.id,
+            guid: episode.guid,
+            kind,
+            source,
+            target: path.join(dir, exportFileName(feed.title, episode, kind, withKindSuffix)),
+          });
+        }
+      }
+      if (!payload.overwrite) {
+        const conflicts = plans
+          .filter((plan) => fs.existsSync(plan.target))
+          .map((plan) => ({ feedId: plan.feedId, guid: plan.guid, kind: plan.kind, path: plan.target }));
+        if (conflicts.length) return { dir, written: [], conflicts, missing };
+      }
+      const written = [];
+      for (const plan of plans) {
+        const result = copyExport({ sourcePath: plan.source, dir, fileName: path.basename(plan.target), overwrite: true });
+        if (result.written) {
+          written.push({ feedId: plan.feedId, guid: plan.guid, kind: plan.kind, path: result.path });
+        }
+      }
+      return { dir, written, conflicts: [], missing };
     },
 
     async reveal(payload) {

@@ -11,6 +11,7 @@ from __future__ import annotations
 import importlib.util
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -102,6 +103,34 @@ class ProcessOneTest(unittest.TestCase):
                         out_root=Path(d), model=model, keep_audio=False,
                     )
         self.assertEqual(model.calls, 1)
+
+
+class FastModeTest(unittest.TestCase):
+    """快速模式：PODCAST_NOTES_SPK=0 时不加载 cam++，只做转写+标点。"""
+
+    def test_env_flag(self):
+        with patch.dict(mod.os.environ, {"PODCAST_NOTES_SPK": "1"}):
+            self.assertTrue(mod.speaker_diarization_enabled())
+        with patch.dict(mod.os.environ, {"PODCAST_NOTES_SPK": "0"}):
+            self.assertFalse(mod.speaker_diarization_enabled())
+        with patch.dict(mod.os.environ, {}, clear=True):
+            self.assertFalse(mod.speaker_diarization_enabled())
+
+    def test_load_model_skips_campplus_in_fast_mode(self):
+        captured = {}
+
+        class FakeAutoModel:
+            def __init__(self, **kwargs):
+                captured.clear()
+                captured.update(kwargs)
+
+        fake = types.SimpleNamespace(AutoModel=FakeAutoModel)
+        with patch.dict(sys.modules, {"funasr": fake}):
+            mod.load_model("cpu", speaker=False)
+            self.assertNotIn("spk_model", captured)
+            self.assertEqual(captured["punc_model"], "ct-punc")
+            mod.load_model("cpu", speaker=True)
+            self.assertEqual(captured["spk_model"], "cam++")
 
 
 if __name__ == "__main__":
