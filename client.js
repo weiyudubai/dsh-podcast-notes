@@ -1956,6 +1956,7 @@ window.__ModuleLoader__.load({
       const [feedId, setFeedId] = useState(savedUi.feedId || '');
       const detailBodyRef = useRef(null);
       const pendingScrollRef = useRef(Number(savedUi.detailScrollTop) || 0);
+      const batchActiveRef = useRef(false);
       const lastScrollRef = useRef(Number(savedUi.detailScrollTop) || 0);
       const restoredTabRef = useRef(typeof savedUi.tab === 'string' ? savedUi.tab : '');
       const scrollSaveTimer = useRef(null);
@@ -2433,6 +2434,7 @@ window.__ModuleLoader__.load({
             setJobs(list);
             if (finished.length) {
               for (const job of finished) {
+                if (batchActiveRef.current) break;
                 if (job.status === 'done') {
                   showToast(job.type === 'transcript' ? '逐字稿已生成' : '专家访谈笔记已生成', 'ok');
                 } else if (job.status === 'error') {
@@ -2967,6 +2969,8 @@ window.__ModuleLoader__.load({
         setSelectMode(false);
         setSelectedKeys(new Set());
         setLibraryView('jobs');
+        batchActiveRef.current = true;
+        try {
         for (const record of records) {
           if (cancelCurrentRef.current) {
             setBatchStatus(record.id, { status: 'cancelled', finishedAt: Date.now() });
@@ -2992,6 +2996,9 @@ window.__ModuleLoader__.load({
         setEpisodeVersion((value) => value + 1);
         setDetailVersion((value) => value + 1);
         showToast('批量任务已跑完', 'ok');
+        } finally {
+          batchActiveRef.current = false;
+        }
       };
 
       const runOneClick = async () => {
