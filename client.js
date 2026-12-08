@@ -2654,6 +2654,10 @@ window.__ModuleLoader__.load({
       const episodeJobs = jobs.filter((job) => job.feedId === activeFeedId && job.guid === selectedGuid);
       const activeJob = episodeJobs.find((job) => job.status === 'running');
       const busyHere = busyGuid && busyGuid === selectedGuid ? busy : '';
+      const pendingHere = batchJobs.find(
+        (item) => item.guid === selectedGuid && ['queued', 'transcribing', 'noting'].includes(item.status),
+      );
+      const pendingHereStatus = pendingHere ? pendingHere.status : '';
       const lastErrorJob = !activeJob ? episodeJobs.find((job) => job.status === 'error') : null;
       const hasTranscript = Boolean(detail?.transcript);
       const hasNotes = Boolean(detail?.notes);
@@ -2966,10 +2970,71 @@ window.__ModuleLoader__.load({
         }
       };
 
-      const runBatch = async (targets) => {
+      // ---- 任务队列：单集和批量排在同一条队里，一次只跑一个 ----
+      const runQueueRef = useRef([]);
+      const runPumpRef = useRef(false);
+
+      const pumpRuns = async () => {
+        if (runPumpRef.current) return;
+        runPumpRef.current = true;
+        batchActiveRef.current = true;
+        let batchCount = 0;
+        try {
+          while (runQueueRef.current.length) {
+            const task = runQueueRef.current.shift();
+            if (task.fromBatch) batchCount += 1;
+            setBatchStatus(task.id, { status: task.hasT ? 'noting' : 'transcribing', startedAt: Date.now() });
+            busyGuidRef.current = task.guid;
+            setBusy(task.hasT ? 'notes' : 'transcribe');
+            setBusyGuid(task.guid);
+            try {
+              await runJobPipeline(task.feedId, task.guid, task.hasT, (stage) =>
+                setBatchStatus(task.id, { status: stage }),
+              );
+              setBatchStatus(task.id, { status: 'done', finishedAt: Date.now() });
+              if (!task.fromBatch) {
+                showToast(task.hasT ? '专家访谈笔记已生成' : '逐字稿和专家访谈笔记已生成', 'ok');
+              }
+            } catch (error) {
+              const message = error?.message || String(error);
+              setBatchStatus(task.id, {
+                status: message === '已取消' ? 'cancelled' : 'failed',
+                error: message,
+                finishedAt: Date.now(),
+              });
+              if (!task.fromBatch) {
+                if (error?.code === 'env-not-ready') {
+                  setSettingsOpen(true);
+                  showToast('先准备转写环境：设置里点「一键准备转写环境」', 'error');
+                } else if (message !== '已取消') {
+                  showToast(message || '生成失败', 'error');
+                }
+              }
+            } finally {
+              if (busyGuidRef.current === task.guid) {
+                busyGuidRef.current = '';
+                setBusy('');
+                setBusyGuid('');
+              }
+              setDetailVersion((value) => value + 1);
+              setEpisodeVersion((value) => value + 1);
+            }
+          }
+        } finally {
+          runPumpRef.current = false;
+          batchActiveRef.current = false;
+          if (batchCount) showToast('批量任务已跑完', 'ok');
+        }
+      };
+
+      const enqueueRuns = (tasks) => {
+        runQueueRef.current.push(...tasks);
+        pumpRuns();
+      };
+
+      const runBatch = (targets) => {
         const items = targets.slice(0, 5);
         if (!items.length) return;
-        cancelCurrentRef.current = false;
         const stamp = Date.now();
         const records = items.map((item, index) => ({
           id: `${stamp}-${index}-${item.guid}`,
@@ -2986,39 +3051,18 @@ window.__ModuleLoader__.load({
         setSelectMode(false);
         setSelectedKeys(new Set());
         setLibraryView('jobs');
-        batchActiveRef.current = true;
-        try {
-        for (const record of records) {
-          if (cancelCurrentRef.current) {
-            setBatchStatus(record.id, { status: 'cancelled', finishedAt: Date.now() });
-            continue;
-          }
-          setBatchStatus(record.id, { status: 'transcribing', startedAt: Date.now() });
-          try {
-            const episode = items.find((item) => item.guid === record.guid);
-            await runJobPipeline(record.feedId, record.guid, episodeHasTranscript(episode), (stage) =>
-              setBatchStatus(record.id, { status: stage }),
-            );
-            setBatchStatus(record.id, { status: 'done', finishedAt: Date.now() });
-          } catch (error) {
-            const message = error?.message || String(error);
-            setBatchStatus(record.id, {
-              status: message === '已取消' ? 'cancelled' : 'failed',
-              error: message,
-              finishedAt: Date.now(),
-            });
-          }
-          cancelCurrentRef.current = false;
-        }
-        setEpisodeVersion((value) => value + 1);
-        setDetailVersion((value) => value + 1);
-        showToast('批量任务已跑完', 'ok');
-        } finally {
-          batchActiveRef.current = false;
-        }
+        enqueueRuns(
+          records.map((record, index) => ({
+            id: record.id,
+            feedId: record.feedId,
+            guid: record.guid,
+            hasT: episodeHasTranscript(items[index]),
+            fromBatch: true,
+          })),
+        );
       };
 
-      const runOneClick = async () => {
+      const runOneClick = () => {
         const targetFeedId = selectedEpisode?.feedId || activeFeedId;
         if (!targetFeedId || !selectedGuid) return;
         const runGuid = selectedGuid;
@@ -3034,8 +3078,8 @@ window.__ModuleLoader__.load({
               feedId: targetFeedId,
               guid: runGuid,
               title: selectedEpisode?.title || '未命名单集',
-              status: hasT ? 'noting' : 'transcribing',
-              startedAt: Date.now(),
+              status: 'queued',
+              startedAt: 0,
               finishedAt: 0,
               error: '',
               updatedAt: Date.now(),
@@ -3043,34 +3087,7 @@ window.__ModuleLoader__.load({
             ...previous,
           ].slice(0, 10),
         );
-        busyGuidRef.current = runGuid;
-        setBusy(hasT ? 'notes' : 'transcribe');
-        setBusyGuid(runGuid);
-        try {
-          await runJobPipeline(targetFeedId, runGuid, hasT, (stage) => setBatchStatus(taskId, { status: stage }));
-          setBatchStatus(taskId, { status: 'done', finishedAt: Date.now() });
-          showToast(hasT ? '专家访谈笔记已生成' : '逐字稿和专家访谈笔记已生成', 'ok');
-        } catch (error) {
-          setBatchStatus(taskId, {
-            status: error?.message === '已取消' ? 'cancelled' : 'failed',
-            error: error?.message || String(error),
-            finishedAt: Date.now(),
-          });
-          if (error?.code === 'env-not-ready') {
-            setSettingsOpen(true);
-            showToast('先准备转写环境：设置里点「一键准备转写环境」', 'error');
-          } else {
-            showToast(error.message || '生成失败', 'error');
-          }
-        } finally {
-          if (busyGuidRef.current === runGuid) {
-            busyGuidRef.current = '';
-            setBusy('');
-            setBusyGuid('');
-          }
-          setDetailVersion((value) => value + 1);
-          setEpisodeVersion((value) => value + 1);
-        }
+        enqueueRuns([{ id: taskId, feedId: targetFeedId, guid: runGuid, hasT, fromBatch: false }]);
       };
 
       const selectedEpisodeList = () => {
@@ -3847,17 +3864,19 @@ window.__ModuleLoader__.load({
                         {
                           type: 'button',
                           className: 'dpn-btn dpn-btn-primary',
-                          disabled: Boolean(activeJob) || Boolean(busyHere),
+                          disabled: Boolean(activeJob) || Boolean(busyHere) || Boolean(pendingHere),
                           onClick: runOneClick,
                         },
                         h(Icon, { name: 'sparkles', size: 14 }),
-                        busyHere === 'transcribe' || activeJob?.type === 'transcript'
-                          ? '转写中…'
-                          : busyHere === 'notes' || activeJob?.type === 'notes'
-                            ? '生成中…'
-                            : hasNotes
-                              ? '重新生成专家访谈稿'
-                              : '生成专家访谈稿',
+                        pendingHereStatus === 'queued'
+                          ? '排队中…'
+                          : busyHere === 'transcribe' || activeJob?.type === 'transcript'
+                            ? '转写中…'
+                            : busyHere === 'notes' || activeJob?.type === 'notes'
+                              ? '生成中…'
+                              : hasNotes
+                                ? '重新生成专家访谈稿'
+                                : '生成专家访谈稿',
                       ),
                       hasTranscript
                         ? h(
@@ -4139,15 +4158,17 @@ window.__ModuleLoader__.load({
                                       {
                                         type: 'button',
                                         className: 'dpn-btn dpn-btn-primary',
-                                        disabled: Boolean(activeJob) || Boolean(busyHere),
+                                        disabled: Boolean(activeJob) || Boolean(busyHere) || Boolean(pendingHere),
                                         onClick: runOneClick,
                                       },
                                       h(Icon, { name: 'sparkles', size: 14 }),
-                                      busyHere === 'transcribe' || activeJob?.type === 'transcript'
-                                        ? '转写中…'
-                                        : busyHere === 'notes' || activeJob?.type === 'notes'
-                                          ? '生成中…'
-                                          : '生成专家访谈稿',
+                                      pendingHereStatus === 'queued'
+                                        ? '排队中…'
+                                        : busyHere === 'transcribe' || activeJob?.type === 'transcript'
+                                          ? '转写中…'
+                                          : busyHere === 'notes' || activeJob?.type === 'notes'
+                                            ? '生成中…'
+                                            : '生成专家访谈稿',
                                     ),
                                   )
                                 : !hasNotes
