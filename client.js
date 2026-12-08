@@ -3091,6 +3091,48 @@ window.__ModuleLoader__.load({
         enqueueRuns([{ id: taskId, feedId: targetFeedId, guid: runGuid, hasT, fromBatch: false }]);
       };
 
+      // 刷新页面会丢掉内存里的队列。重新打开时把「进行中」里卡住的记录接回来：
+      // 已经出稿的直接标完成，转写完只差笔记的接着出稿，还没转的重新排队。
+      const resumedRef = useRef(false);
+      useEffect(() => {
+        if (resumedRef.current || !state) return;
+        resumedRef.current = true;
+        const stuck = batchJobs.filter((item) => ['queued', 'transcribing', 'noting'].includes(item.status));
+        if (!stuck.length) return undefined;
+        let stopped = false;
+        (async () => {
+          let running = [];
+          try {
+            running = await api('jobs');
+          } catch {
+            running = [];
+          }
+          const tasks = [];
+          for (const item of stuck) {
+            if (stopped) return;
+            const live = (Array.isArray(running) ? running : []).find(
+              (job) => job.status === 'running' && job.feedId === item.feedId && job.guid === item.guid,
+            );
+            if (live) {
+              setBatchStatus(item.id, { status: live.type === 'transcript' ? 'transcribing' : 'noting' });
+              continue;
+            }
+            const detail = await api('episode', { feedId: item.feedId, guid: item.guid }).catch(() => null);
+            if (detail?.notes) {
+              setBatchStatus(item.id, { status: 'done', finishedAt: Date.now() });
+              continue;
+            }
+            const hasT = Boolean(detail?.transcript);
+            setBatchStatus(item.id, { status: hasT ? 'noting' : 'queued' });
+            tasks.push({ id: item.id, feedId: item.feedId, guid: item.guid, hasT, fromBatch: false });
+          }
+          if (tasks.length && !stopped) enqueueRuns(tasks);
+        })();
+        return () => {
+          stopped = true;
+        };
+      }, [state]);
+
       const selectedEpisodeList = () => {
         const map = new Map(displayEpisodes.map((episode) => [episodeKey(episode), episode]));
         return [...selectedKeys].map((key) => map.get(key)).filter(Boolean);
