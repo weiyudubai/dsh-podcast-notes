@@ -3068,19 +3068,6 @@ window.__ModuleLoader__.load({
         }
       };
 
-      const removeArtifact = async (type) => {
-        const label = type === 'transcript' ? '逐字稿' : '访谈笔记';
-        if (!window.confirm(`确定删除这一集的${label}吗？文件会从磁盘删掉。`)) return;
-        try {
-          await api('deleteArtifact', { feedId: activeFeedId, guid: selectedGuid, type });
-          showToast(`已删除${label}`, 'ok');
-          setDetailVersion((current) => current + 1);
-          setEpisodeVersion((current) => current + 1);
-        } catch (error) {
-          showToast(error.message, 'error');
-        }
-      };
-
       const reveal = async (path) => {
         try {
           await api('reveal', { path });
@@ -3373,12 +3360,12 @@ window.__ModuleLoader__.load({
             ),
             h(
               'button',
-              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setAddOpen(true), title: '添加播客 RSS', 'data-tip': '添加播客 RSS' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setAddOpen(true), 'aria-label': '添加 RSS', 'data-tip': '添加 RSS' },
               h(Icon, { name: 'plus', size: 16 }),
             ),
             h(
               'button',
-              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setSettingsOpen(true), title: '设置', 'data-tip': '设置（导出目录、说话人识别等）' },
+              { type: 'button', className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right', onClick: () => setSettingsOpen(true), 'aria-label': '设置', 'data-tip': '设置' },
               h(Icon, { name: 'settings', size: 16 }),
             ),
           ),
@@ -3833,8 +3820,8 @@ window.__ModuleLoader__.load({
                             {
                               type: 'button',
                               className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
-                              title: '打开逐字稿文件',
-                              'data-tip': '打开逐字稿文件（Finder 定位）',
+                              'aria-label': '打开逐字稿',
+                              'data-tip': '打开逐字稿',
                               onClick: () => reveal(selectedEpisode.transcriptPath),
                             },
                             h(Icon, { name: 'folder', size: 15 }),
@@ -3846,8 +3833,8 @@ window.__ModuleLoader__.load({
                             {
                               type: 'button',
                               className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
-                              title: '打开笔记文件',
-                              'data-tip': '打开专家访谈稿文件（Finder 定位）',
+                              'aria-label': '打开专家访谈稿',
+                              'data-tip': '打开专家访谈稿',
                               onClick: () => reveal(selectedEpisode.notesPath),
                             },
                             h(Icon, { name: 'book', size: 15 }),
@@ -3859,8 +3846,8 @@ window.__ModuleLoader__.load({
                             {
                               type: 'button',
                               className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip',
-                              'data-tip': '导出这一期（专家访谈稿或逐字稿）',
-                              title: '导出这一期',
+                              'aria-label': '导出',
+                              'data-tip': '导出',
                               onClick: () =>
                                 openExportDialog([
                                   { feedId: selectedEpisode.feedId || activeFeed?.id, guid: selectedEpisode.guid },
@@ -3874,24 +3861,12 @@ window.__ModuleLoader__.load({
                         {
                           type: 'button',
                           className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right',
-                          title: selectedEpisode.starred ? '取消星标' : '标星',
-                          'data-tip': selectedEpisode.starred ? '取消星标' : '标星收藏',
+                          'aria-label': selectedEpisode.starred ? '取消标星' : '标星',
+                          'data-tip': selectedEpisode.starred ? '取消标星' : '标星',
                           style: selectedEpisode.starred ? { color: '#d99a1b' } : undefined,
                           onClick: () => toggleStar(selectedEpisode),
                         },
                         h(Icon, { name: 'star', size: 17 }),
-                      ),
-                      h(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'dpn-btn dpn-btn-ghost dpn-btn-icon dpn-tip dpn-tip-right',
-                          title: '删除逐字稿',
-                          'data-tip': '删除这一期的逐字稿（专家访谈稿不动）',
-                          disabled: !hasTranscript,
-                          onClick: () => removeArtifact('transcript'),
-                        },
-                        h(Icon, { name: 'trash', size: 14 }),
                       ),
                     ),
                     h(
