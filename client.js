@@ -150,6 +150,9 @@ window.__ModuleLoader__.load({
 .dpn-batch-status[data-s="done"]{color:#2f8a4c;background:#2f8a4c1a}
 .dpn-batch-status[data-s="failed"]{color:#c0392b;background:#c0392b1a}
 .dpn-batch-status[data-s="running"]{color:var(--dpn-accent);background:color-mix(in srgb,var(--dpn-accent) 12%,transparent)}
+.dpn-batch-item-open{cursor:pointer}
+.dpn-batch-item-open:hover{background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l4)}
+.dpn-batch-open{font-size:11px;color:var(--dpn-accent);white-space:nowrap}
 .dpn-detail-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 40px}
 .dpn-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .dpn-toolbar .dpn-spacer{flex:1}
@@ -3035,6 +3038,16 @@ window.__ModuleLoader__.load({
         return [...selectedKeys].map((key) => map.get(key)).filter(Boolean);
       };
 
+      const openBatchItem = (item) => {
+        if (item.status !== 'done') return;
+        pendingScrollRef.current = 0;
+        restoredTabRef.current = '';
+        setDetailFeedId(item.feedId);
+        setSelectedGuid(item.guid);
+        setTab('notes');
+        if (compact) setCompactDetail(true);
+      };
+
       const openExportDialog = (targets) => {
         if (!targets.length) {
           showToast('先勾选要导出的单集', 'info');
@@ -3571,7 +3584,13 @@ window.__ModuleLoader__.load({
                             : 0;
                           return h(
                             'div',
-                            { className: 'dpn-batch-item', key: item.id },
+                            {
+                              className: `dpn-batch-item${item.status === 'done' ? ' dpn-batch-item-open' : ''}`,
+                              key: item.id,
+                              title: item.status === 'done' ? '点击查看专家访谈稿' : undefined,
+                              role: item.status === 'done' ? 'button' : undefined,
+                              onClick: item.status === 'done' ? () => openBatchItem(item) : undefined,
+                            },
                             h('span', { className: 'dpn-batch-title', title: item.title }, item.title),
                             h(
                               'span',
@@ -3583,6 +3602,9 @@ window.__ModuleLoader__.load({
                               : null,
                             item.error
                               ? h('span', { title: item.error, style: { color: '#c0392b', fontSize: 11 } }, '详情')
+                              : null,
+                            item.status === 'done'
+                              ? h('span', { className: 'dpn-batch-open' }, '查看')
                               : null,
                           );
                         })

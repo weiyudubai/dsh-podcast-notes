@@ -53,6 +53,12 @@ class BatchAndExportWiringTest(unittest.TestCase):
         self.assertIn("'进行中'", self.text)
         self.assertIn("batchJobs", self.text)
 
+    def test_jobs_item_openable(self):
+        """进行中列表里已完成的任务可以点开查看专家访谈稿。"""
+        self.assertIn("openBatchItem", self.text)
+        self.assertIn("点击查看专家访谈稿", self.text)
+        self.assertIn("dpn-batch-item-open", self.text)
+
     def test_export_dialog_present(self):
         self.assertIn("function ExportDialog", self.text)
         self.assertIn("api('export'", self.text)
