@@ -82,8 +82,8 @@ window.__ModuleLoader__.load({
 .dpn-feed-avatar{position:relative;width:30px;height:30px;border-radius:8px;flex:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#ffd0bf,#f19b7e);color:#8b2f17;font-size:13px;font-weight:700}
 .dpn-feed-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dpn-feed-copy{min-width:0;flex:1}
-.dpn-feed-name{font-size:12px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dpn-feed-meta{font-size:10px;color:var(--dsw-alias-label-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpn-feed-name{font-size:11.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpn-feed-meta{font-size:9.5px;color:var(--dsw-alias-label-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dpn-new-dot{flex:none;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--dpn-accent);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center}
 .dpn-list-tools{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}
 .dpn-search{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
@@ -97,6 +97,7 @@ window.__ModuleLoader__.load({
 .dpn-ep-unread .dpn-ep-title{font-weight:650}
 .dpn-ep-read{opacity:.62}
 .dpn-ep-read .dpn-ep-title{font-weight:400}
+.dpn-ep-title{font-size:12.5px;line-height:1.5}
 .dpn-ep-readtag{font-size:9.5px;line-height:1;padding:2px 5px;border-radius:4px;background:var(--dsw-alias-bg-layer-3,var(--dsw-alias-bg-layer-2));color:var(--dsw-alias-label-tertiary);border:1px solid var(--dsw-alias-border-l2)}
 .dpn-unread-dot{position:absolute;left:8px;top:19px;width:6px;height:6px;border-radius:50%;background:#c2a05a;opacity:.82;box-shadow:0 0 0 2px color-mix(in srgb,#c2a05a 9%,transparent)}
 .dpn-star-badge{position:absolute;right:7px;top:7px;color:#d99a1b;display:inline-flex;filter:drop-shadow(0 1px 2px #0000001f)}
