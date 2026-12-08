@@ -1995,6 +1995,7 @@ window.__ModuleLoader__.load({
       const [detailFeedId, setDetailFeedId] = useState(savedUi.detailFeedId || '');
       const [jobs, setJobs] = useState([]);
       const [busy, setBusy] = useState('');
+      const [busyGuid, setBusyGuid] = useState('');
       const [selectMode, setSelectMode] = useState(false);
       const [selectedKeys, setSelectedKeys] = useState(() => new Set());
       const [batchJobs, setBatchJobs] = useState(() => {
@@ -2652,6 +2653,7 @@ window.__ModuleLoader__.load({
       const activeFeedId = detailFeedId || feedId;
       const episodeJobs = jobs.filter((job) => job.feedId === activeFeedId && job.guid === selectedGuid);
       const activeJob = episodeJobs.find((job) => job.status === 'running');
+      const busyHere = busyGuid && busyGuid === selectedGuid ? busy : '';
       const lastErrorJob = !activeJob ? episodeJobs.find((job) => job.status === 'error') : null;
       const hasTranscript = Boolean(detail?.transcript);
       const hasNotes = Boolean(detail?.notes);
@@ -2861,7 +2863,10 @@ window.__ModuleLoader__.load({
           );
           if (!proceed) return;
         }
+        const runGuid = selectedGuid;
+        busyGuidRef.current = runGuid;
         setBusy(type);
+        setBusyGuid(runGuid);
         try {
           const job = await api(type, { feedId: targetFeedId, guid: selectedGuid });
           setJobs((previous) => [job, ...previous.filter((item) => item.id !== job.id)]);
@@ -2879,7 +2884,11 @@ window.__ModuleLoader__.load({
             showToast(error.message, 'error');
           }
         } finally {
-          setBusy('');
+          if (busyGuidRef.current === runGuid) {
+            busyGuidRef.current = '';
+            setBusy('');
+            setBusyGuid('');
+          }
         }
       };
 
@@ -2899,6 +2908,7 @@ window.__ModuleLoader__.load({
       }, [batchJobs]);
 
       const currentJobIdRef = useRef('');
+      const busyGuidRef = useRef('');
 
       const episodeKey = (episode) => `${episode?.feedId || feedId}:${episode?.guid}`;
 
@@ -3011,15 +3021,41 @@ window.__ModuleLoader__.load({
       const runOneClick = async () => {
         const targetFeedId = selectedEpisode?.feedId || activeFeedId;
         if (!targetFeedId || !selectedGuid) return;
+        const runGuid = selectedGuid;
         const hasT = episodeHasTranscript(selectedEpisode);
         if (!hasT && selectedEpisode && looksEnglishEpisode(selectedEpisode)) {
           if (!window.confirm('这一期看起来是英文播客。目前转写只支持中文音频，英文会得到乱码。仍然要继续吗？')) return;
         }
+        const taskId = `one-${Date.now()}-${runGuid}`;
+        setBatchJobs((previous) =>
+          [
+            {
+              id: taskId,
+              feedId: targetFeedId,
+              guid: runGuid,
+              title: selectedEpisode?.title || '未命名单集',
+              status: hasT ? 'noting' : 'transcribing',
+              startedAt: Date.now(),
+              finishedAt: 0,
+              error: '',
+              updatedAt: Date.now(),
+            },
+            ...previous,
+          ].slice(0, 10),
+        );
+        busyGuidRef.current = runGuid;
         setBusy(hasT ? 'notes' : 'transcribe');
+        setBusyGuid(runGuid);
         try {
-          await runJobPipeline(targetFeedId, selectedGuid, hasT, () => {});
+          await runJobPipeline(targetFeedId, runGuid, hasT, (stage) => setBatchStatus(taskId, { status: stage }));
+          setBatchStatus(taskId, { status: 'done', finishedAt: Date.now() });
           showToast(hasT ? '专家访谈笔记已生成' : '逐字稿和专家访谈笔记已生成', 'ok');
         } catch (error) {
+          setBatchStatus(taskId, {
+            status: error?.message === '已取消' ? 'cancelled' : 'failed',
+            error: error?.message || String(error),
+            finishedAt: Date.now(),
+          });
           if (error?.code === 'env-not-ready') {
             setSettingsOpen(true);
             showToast('先准备转写环境：设置里点「一键准备转写环境」', 'error');
@@ -3027,7 +3063,11 @@ window.__ModuleLoader__.load({
             showToast(error.message || '生成失败', 'error');
           }
         } finally {
-          setBusy('');
+          if (busyGuidRef.current === runGuid) {
+            busyGuidRef.current = '';
+            setBusy('');
+            setBusyGuid('');
+          }
           setDetailVersion((value) => value + 1);
           setEpisodeVersion((value) => value + 1);
         }
@@ -3807,13 +3847,13 @@ window.__ModuleLoader__.load({
                         {
                           type: 'button',
                           className: 'dpn-btn dpn-btn-primary',
-                          disabled: Boolean(activeJob) || busy === 'transcribe' || busy === 'notes',
+                          disabled: Boolean(activeJob) || Boolean(busyHere),
                           onClick: runOneClick,
                         },
                         h(Icon, { name: 'sparkles', size: 14 }),
-                        busy === 'transcribe' || activeJob?.type === 'transcript'
+                        busyHere === 'transcribe' || activeJob?.type === 'transcript'
                           ? '转写中…'
-                          : busy === 'notes' || activeJob?.type === 'notes'
+                          : busyHere === 'notes' || activeJob?.type === 'notes'
                             ? '生成中…'
                             : hasNotes
                               ? '重新生成专家访谈稿'
@@ -4099,13 +4139,13 @@ window.__ModuleLoader__.load({
                                       {
                                         type: 'button',
                                         className: 'dpn-btn dpn-btn-primary',
-                                        disabled: Boolean(activeJob) || busy === 'transcribe' || busy === 'notes',
+                                        disabled: Boolean(activeJob) || Boolean(busyHere),
                                         onClick: runOneClick,
                                       },
                                       h(Icon, { name: 'sparkles', size: 14 }),
-                                      busy === 'transcribe' || activeJob?.type === 'transcript'
+                                      busyHere === 'transcribe' || activeJob?.type === 'transcript'
                                         ? '转写中…'
-                                        : busy === 'notes' || activeJob?.type === 'notes'
+                                        : busyHere === 'notes' || activeJob?.type === 'notes'
                                           ? '生成中…'
                                           : '生成专家访谈稿',
                                     ),
@@ -4126,11 +4166,11 @@ window.__ModuleLoader__.load({
                                         {
                                           type: 'button',
                                           className: 'dpn-btn dpn-btn-primary',
-                                          disabled: Boolean(activeJob) || busy === 'notes',
+                                          disabled: Boolean(activeJob) || busyHere === 'notes',
                                           onClick: runOneClick,
                                         },
                                         h(Icon, { name: 'sparkles', size: 14 }),
-                                        busy === 'notes' || activeJob?.type === 'notes' ? '生成中…' : '生成专家访谈稿',
+                                        busyHere === 'notes' || activeJob?.type === 'notes' ? '生成中…' : '生成专家访谈稿',
                                       ),
                                     )
                                   : null,

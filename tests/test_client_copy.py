@@ -59,6 +59,12 @@ class BatchAndExportWiringTest(unittest.TestCase):
         self.assertIn("点击查看专家访谈稿", self.text)
         self.assertIn("dpn-batch-item-open", self.text)
 
+    def test_single_run_joins_jobs_list(self):
+        """单集点「生成专家访谈稿」也要进入进行中列表，能连续点几集。"""
+        self.assertIn("one-${Date.now()}-${runGuid}", self.text)
+        self.assertIn("busyGuid", self.text)
+        self.assertIn("setBatchStatus(taskId, { status: stage })", self.text)
+
     def test_export_dialog_present(self):
         self.assertIn("function ExportDialog", self.text)
         self.assertIn("api('export'", self.text)
