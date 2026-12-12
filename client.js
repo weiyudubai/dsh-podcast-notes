@@ -2002,7 +2002,7 @@ window.__ModuleLoader__.load({
       const [batchJobs, setBatchJobs] = useState(() => {
         try {
           const saved = JSON.parse(localStorage.getItem('podcast-notes.batchJobs') || '[]');
-          return Array.isArray(saved) ? saved.slice(0, 10) : [];
+          return Array.isArray(saved) ? saved.slice(0, 20) : [];
         } catch {
           return [];
         }
@@ -2906,7 +2906,7 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         try {
-          localStorage.setItem('podcast-notes.batchJobs', JSON.stringify(batchJobs.slice(0, 10)));
+          localStorage.setItem('podcast-notes.batchJobs', JSON.stringify(batchJobs.slice(0, 20)));
         } catch {
           // ignore quota errors
         }
@@ -3048,7 +3048,7 @@ window.__ModuleLoader__.load({
           error: '',
           updatedAt: stamp,
         }));
-        setBatchJobs((previous) => [...records, ...previous].slice(0, 10));
+        setBatchJobs((previous) => [...records, ...previous].slice(0, 20));
         setSelectMode(false);
         setSelectedKeys(new Set());
         setLibraryView('jobs');
@@ -3086,7 +3086,7 @@ window.__ModuleLoader__.load({
               updatedAt: Date.now(),
             },
             ...previous,
-          ].slice(0, 10),
+          ].slice(0, 20),
         );
         enqueueRuns([{ id: taskId, feedId: targetFeedId, guid: runGuid, hasT, fromBatch: false }]);
       };

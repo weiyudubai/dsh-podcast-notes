@@ -67,6 +67,7 @@ class BatchAndExportWiringTest(unittest.TestCase):
         self.assertIn("runPumpRef", self.text)
         self.assertIn("enqueueRuns", self.text)
         self.assertIn("排队中…", self.text)
+        self.assertIn("slice(0, 20)", self.text)
 
     def test_interrupted_jobs_resume_on_reload(self):
         """刷新页面后，进行中里卡住的记录要能自动对账/续跑。"""
