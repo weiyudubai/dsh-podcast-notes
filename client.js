@@ -3659,7 +3659,7 @@ window.__ModuleLoader__.load({
                     h(
                       'div',
                       { className: 'dpn-list-head-actions', style: { padding: '4px 4px 8px' } },
-                      h('span', { className: 'dpn-grow', style: { fontSize: 12 } }, '最近 10 条任务'),
+                      h('span', { className: 'dpn-grow', style: { fontSize: 12 } }, '最近的 20 条任务'),
                       batchRunning
                         ? h('button', { type: 'button', className: 'dpn-btn dpn-btn-sm', onClick: cancelBatch }, '取消当前')
                         : null,
