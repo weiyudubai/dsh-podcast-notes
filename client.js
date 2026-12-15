@@ -1777,7 +1777,7 @@ window.__ModuleLoader__.load({
               h('input', {
                 className: 'dpn-input mono',
                 autoFocus: true,
-                placeholder: 'https://feed.xyzfm.space/…',
+                placeholder: 'https://www.ximalaya.com/album/41153937.xml',
                 value: url,
                 onChange: (event) => {
                   setUrl(event.target.value);
