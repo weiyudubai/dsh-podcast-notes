@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fetchFeed, normalizeFeedUrl } from './lib/rss.js';
+import { runWithConcurrency } from './lib/batch.js';
+import { HostCooldown, waitLabel } from './lib/cooldown.js';
 import {
   Store,
   loadConfig,
@@ -18,6 +20,7 @@ import { EXPORT_KINDS, resolveExportDir, exportFileName, copyExport } from './li
 
 const ROUTE_PREFIX = '/podcast-notes/api';
 const MAX_BODY = 1024 * 1024;
+const REFRESH_CONCURRENCY = 2;
 
 let runtime;
 
@@ -38,6 +41,7 @@ function createRuntime(ctx) {
     jobs: new Map(),
     jobSeq: 0,
     models: undefined,
+    refreshCooldown: new HostCooldown(),
   };
   return state;
 }
@@ -405,38 +409,49 @@ function buildApi(runtime) {
         ? [requireFeed(runtime, payload.feedId)]
         : [...requireStore(runtime).getLibrary().feeds];
       if (!feeds.length) return { results: [] };
-      const results = await Promise.all(
-        feeds.map(async (feed) => {
-          try {
-            const parsed = await fetchFeed(feed.url);
-            const meta = {
-              id: feed.id,
-              url: feed.url,
-              title: parsed.title,
-              author: parsed.author,
-              description: parsed.description,
-              image: parsed.image,
-              link: parsed.link,
-              category: feed.category || parsed.categories[0] || '未分类',
-              categories: parsed.categories,
-              lastFetchedAt: Date.now(),
-              lastError: '',
-            };
-            requireStore(runtime).upsertFeed(meta);
-            const merged = requireStore(runtime).mergeEpisodes(feed.id, parsed.episodes);
-            const updated = requireStore(runtime).getFeed(feed.id);
-            if (updated && !updated.lastViewedAt) {
-              updated.lastViewedAt = Date.now();
-              requireStore(runtime).saveLibrary();
-            }
-            return { feedId: feed.id, title: parsed.title, added: merged.added, total: merged.total };
-          } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            updateFeedError(runtime, feed.id, message);
-            return { feedId: feed.id, title: feed.title, error: message };
+      const results = await runWithConcurrency(feeds, REFRESH_CONCURRENCY, async (feed) => {
+        const host = new URL(feed.url).host;
+        const waitMs = runtime.refreshCooldown.remaining(host);
+        if (waitMs > 0) {
+          return {
+            feedId: feed.id,
+            title: feed.title,
+            error: `RSS 服务暂时限流（HTTP 429），请约 ${waitLabel(waitMs)}后再试`,
+            skipped: true,
+          };
+        }
+        try {
+          const parsed = await fetchFeed(feed.url);
+          const meta = {
+            id: feed.id,
+            url: feed.url,
+            title: parsed.title,
+            author: parsed.author,
+            description: parsed.description,
+            image: parsed.image,
+            link: parsed.link,
+            category: feed.category || parsed.categories[0] || '未分类',
+            categories: parsed.categories,
+            lastFetchedAt: Date.now(),
+            lastError: '',
+          };
+          requireStore(runtime).upsertFeed(meta);
+          const merged = requireStore(runtime).mergeEpisodes(feed.id, parsed.episodes);
+          const updated = requireStore(runtime).getFeed(feed.id);
+          if (updated && !updated.lastViewedAt) {
+            updated.lastViewedAt = Date.now();
+            requireStore(runtime).saveLibrary();
           }
-        }),
-      );
+          return { feedId: feed.id, title: parsed.title, added: merged.added, total: merged.total };
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          if (error?.httpStatus === 429) {
+            runtime.refreshCooldown.block(host, Number(error.retryAfterSeconds) || 60);
+          }
+          updateFeedError(runtime, feed.id, message);
+          return { feedId: feed.id, title: feed.title, error: message };
+        }
+      });
       return {
         results,
         feeds: requireStore(runtime).getLibrary().feeds.map((feed) => feedView(runtime, feed)),
