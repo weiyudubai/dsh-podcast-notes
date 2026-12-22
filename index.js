@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { fetchFeed, normalizeFeedUrl } from './lib/rss.js';
 import { runWithConcurrency } from './lib/batch.js';
 import { HostCooldown, waitLabel } from './lib/cooldown.js';
+import { orderFeedsForRefresh } from './lib/refresh-order.js';
 import {
   Store,
   loadConfig,
@@ -409,7 +410,8 @@ function buildApi(runtime) {
         ? [requireFeed(runtime, payload.feedId)]
         : [...requireStore(runtime).getLibrary().feeds];
       if (!feeds.length) return { results: [] };
-      const results = await runWithConcurrency(feeds, REFRESH_CONCURRENCY, async (feed) => {
+      const orderedFeeds = orderFeedsForRefresh(feeds);
+      const results = await runWithConcurrency(orderedFeeds, REFRESH_CONCURRENCY, async (feed) => {
         const host = new URL(feed.url).host;
         const waitMs = runtime.refreshCooldown.remaining(host);
         if (waitMs > 0) {
