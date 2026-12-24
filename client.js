@@ -1796,7 +1796,21 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'dpn-feed-help' },
-                '不知道 RSS 地址？把任意一集播客的分享链接发给 AI 助手，说一句「帮我查这档播客的 RSS 或 RSSHub 链接」，把返回的链接贴进来就行。',
+                '不知道 RSS 地址？把任意一集播客的分享链接发给 AI 助手，说一句「帮我查这档播客的 RSS 或 RSSHub 链接」，把返回的链接贴进来就行。也可以在 ',
+                h(
+                  'a',
+                  {
+                    href: 'https://getpodcast.xyz/',
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    onClick: (event) => {
+                      event.preventDefault();
+                      openExternalUrl('https://getpodcast.xyz/');
+                    },
+                  },
+                  'getpodcast.xyz',
+                ),
+                ' 找公开的 RSS 链接。',
               ),
               h('small', null, '先读取 RSS，确认节目和分类后再添加。支持标准 RSS 2.0 和 RSSHub 链接。'),
             ),
@@ -3866,7 +3880,7 @@ window.__ModuleLoader__.load({
                             {
                               className: 'dpn-title-link',
                               href: selectedEpisode.link,
-                              title: '在小宇宙打开这一期',
+                              title: '打开原播客页面',
                               onClick: (event) => {
                                 event.preventDefault();
                                 event.stopPropagation();
@@ -3892,7 +3906,7 @@ window.__ModuleLoader__.load({
                               },
                               style: { color: 'var(--dpn-accent)', textDecoration: 'none' },
                             },
-                            '在小宇宙打开',
+                            '打开原播客',
                           )
                         : null,
                       selectedEpisode.transcriptChars

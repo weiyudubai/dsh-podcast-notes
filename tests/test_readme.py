@@ -16,9 +16,10 @@ class ReadmeRssCopyTest(unittest.TestCase):
         """不再用 feed.xyzfm.space 当 RSS 示例（该托管的 RSS 已大面积失效）。"""
         self.assertNotIn("feed.xyzfm.space", self.text)
 
-    def test_no_outdated_sources(self):
-        """不再推荐 getpodcast.xyz 与小宇宙 App 申请 RSS 这两种过时路径。"""
-        self.assertNotIn("getpodcast.xyz", self.text)
+    def test_public_rss_directory_present(self):
+        """继续不推荐小宇宙 App 申请 RSS 的失效指引，同时列出现成公开 RSS 目录。"""
+        self.assertIn("getpodcast.xyz", self.text)
+        self.assertIn("https://getpodcast.xyz/", self.text)
         self.assertNotIn("获取播客 RSS 订阅", self.text)
 
     def test_rsshub_guidance_present(self):

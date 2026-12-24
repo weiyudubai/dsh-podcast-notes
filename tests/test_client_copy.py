@@ -22,11 +22,15 @@ class AddFeedHelpCopyTest(unittest.TestCase):
         self.assertIn("帮我查这档播客的 RSS 或 RSSHub 链接", self.text)
 
     def test_removed_phrases(self):
-        """不提 RSS 收紧、不点名具体 AI 助手、旧提示(getpodcast.xyz)移除。"""
+        """不提 RSS 收紧、不点名具体 AI 助手。"""
         self.assertNotIn("收紧了官方 RSS", self.text)
         self.assertNotIn("比如 DeepSeek", self.text)
-        self.assertNotIn("找现成的常见播客 RSS", self.text)
-        self.assertNotIn("getpodcast.xyz", self.text)
+
+    def test_public_rss_directory_link(self):
+        """保留 AI 助手提示，同时提供 getpodcast.xyz 的公开 RSS 链接。"""
+        self.assertIn("href: 'https://getpodcast.xyz/'", self.text)
+        self.assertIn("openExternalUrl('https://getpodcast.xyz/')", self.text)
+        self.assertIn("找公开的 RSS 链接", self.text)
 
     def test_small_hint_updated(self):
         self.assertIn("支持标准 RSS 2.0 和 RSSHub 链接", self.text)
@@ -104,6 +108,12 @@ class DetailActionsTest(unittest.TestCase):
     def test_delete_feature_removed(self):
         self.assertNotIn("删除逐字稿", self.text)
         self.assertNotIn("removeArtifact", self.text)
+
+    def test_open_original_podcast_copy(self):
+        """标题和详情链接不再写死“小宇宙”，兼容喜马拉雅等其他来源。"""
+        self.assertIn("title: '打开原播客页面'", self.text)
+        self.assertIn("'打开原播客'", self.text)
+        self.assertNotIn("在小宇宙打开", self.text)
 
 
 if __name__ == "__main__":
